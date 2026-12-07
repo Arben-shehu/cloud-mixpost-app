@@ -1,0 +1,332 @@
+{
+  "id": "ev_76e632f5d05b590a9758987549cdbcc8108f0d1df17d801f324062bb9434315c",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:61473/p/auth/sso/redirect"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": false,
+    "visitor_view": false,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 1,
+      "headings": 1,
+      "images": 0,
+      "links": 12,
+      "outline": 33
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 3,
+          "value": "#4f46bb1a"
+        },
+        {
+          "count": 2,
+          "value": "#fcf6ee"
+        },
+        {
+          "count": 2,
+          "value": "#4f46bb"
+        },
+        {
+          "count": 1,
+          "value": "#fbf3e9"
+        },
+        {
+          "count": 1,
+          "value": "#eae4e8"
+        },
+        {
+          "count": 1,
+          "value": "#a59cd2"
+        },
+        {
+          "count": 1,
+          "value": "#f2eae7"
+        },
+        {
+          "count": 1,
+          "value": "#66441e"
+        },
+        {
+          "count": 1,
+          "value": "#00000008"
+        }
+      ],
+      "css_variables": {
+        "--bg": "#fbf3e9",
+        "--bg-header": "#fcf6ee",
+        "--brand": "#4f46bb",
+        "--brand-ink": "#3f3896",
+        "--brand-soft": "#4f46bb1a",
+        "--brand-soft-hover": "#4f46bb2e",
+        "--check-bg": "#00000008",
+        "--check-border": "#e1dad1",
+        "--col": "768px",
+        "--edge": "64px",
+        "--fg": "#66441e",
+        "--fg-2": "#66441ecc",
+        "--font": "Onest,ui-sans-serif,system-ui,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+        "--inner": "71px",
+        "--input-border": "#c8c2ba",
+        "--line": "#e1dad1",
+        "--link": "#7069c8",
+        "--main-y": "64px",
+        "--on-brand": "#ebe3f7e6"
+      },
+      "font_faces": [
+        {
+          "family": "Onest",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Onest",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "500"
+        },
+        {
+          "family": "Onest",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "600"
+        },
+        {
+          "family": "Onest",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "700"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 11,
+          "value": "12px"
+        },
+        {
+          "count": 7,
+          "value": "16px"
+        },
+        {
+          "count": 1,
+          "value": "25px"
+        },
+        {
+          "count": 1,
+          "value": "30px"
+        },
+        {
+          "count": 1,
+          "value": "14px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 12,
+          "value": "400"
+        },
+        {
+          "count": 6,
+          "value": "700"
+        },
+        {
+          "count": 2,
+          "value": "500"
+        },
+        {
+          "count": 1,
+          "value": "600"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 20,
+          "value": "Onest, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+        },
+        {
+          "count": 1,
+          "value": "ui-rounded, Nunito, \"Segoe UI\", Onest, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 3,
+          "value": "768px"
+        },
+        {
+          "count": 1,
+          "value": "624px"
+        }
+      ],
+      "radii": [
+        {
+          "count": 1,
+          "value": "0px 999px 999px 0px"
+        },
+        {
+          "count": 1,
+          "value": "100px"
+        }
+      ],
+      "shadows": [
+        {
+          "count": 2,
+          "value": "rgba(0, 0, 0, 0.1) 2px 2px 3px 0px inset"
+        },
+        {
+          "count": 1,
+          "value": "rgba(0, 0, 0, 0.1) 1px 1px 2px 0px inset"
+        },
+        {
+          "count": 1,
+          "value": "rgba(0, 0, 0, 0.1) 0px 4px 24px 0px, rgba(0, 0, 0, 0.15) 0px 2px 6px 0px"
+        }
+      ],
+      "spacing": [
+        {
+          "count": 37,
+          "value": "12px"
+        },
+        {
+          "count": 9,
+          "value": "24px"
+        },
+        {
+          "count": 9,
+          "value": "10px"
+        },
+        {
+          "count": 8,
+          "value": "64px"
+        },
+        {
+          "count": 4,
+          "value": "6px"
+        },
+        {
+          "count": 2,
+          "value": "71px"
+        },
+        {
+          "count": 2,
+          "value": "4px"
+        },
+        {
+          "count": 2,
+          "value": "1px"
+        },
+        {
+          "count": 1,
+          "value": "48px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 8,
+          "value": "#7069c8"
+        },
+        {
+          "count": 7,
+          "value": "#66441e"
+        },
+        {
+          "count": 3,
+          "value": "#3f3896"
+        },
+        {
+          "count": 1,
+          "value": "#000000"
+        },
+        {
+          "count": 1,
+          "value": "#66441ecc"
+        },
+        {
+          "count": 1,
+          "value": "#ebe3f7e6"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "C:/dev/Craft Anything\\cloud-mixpost-app\\checks\\round-0\\routes/p-auth-sso-redirect",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 1039,
+        "sha256": "c83a1039c20fea46f579bb182883c8f55b7e85082d3f932b195d98b8e4b695cc",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 959,
+        "sha256": "d7cda6c9637db192e44e13807b92ec8b7c5a7b763a236a28dc8cf673f015e519",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 1015,
+        "sha256": "06409f66522301f5525d6007de489ba6e67b1552570ec1ab0657caed119e7c05",
+        "width": 390
+      }
+    ],
+    "title": "Log In to Your Account",
+    "url": "http://127.0.0.1:61473/p/auth/sso/redirect"
+  },
+  "summary": "Captured http://127.0.0.1:61473/p/auth/sso/redirect: 3 screenshot(s), 33 outline items, 1 headings, 0 images, 12 links, 1 forms → C:/dev/Craft Anything\\cloud-mixpost-app\\checks\\round-0\\routes/p-auth-sso-redirect.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": false,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "cross_origin_css",
+      "message": "CSS custom properties and breakpoints from cross-origin stylesheets can't be read."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:61473/p/auth/sso/redirect"
+    },
+    {
+      "kind": "path",
+      "value": "C:/dev/Craft Anything\\cloud-mixpost-app\\checks\\round-0\\routes/p-auth-sso-redirect"
+    }
+  ],
+  "links": []
+}

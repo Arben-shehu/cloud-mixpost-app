@@ -1,0 +1,13 @@
+{
+  "name": "post-planner-signin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/onest": "^5.0.0"
+  }
+}

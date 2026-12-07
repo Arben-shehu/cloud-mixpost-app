@@ -1,0 +1,1606 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {
+      "banner": 1,
+      "contentinfo": 1,
+      "main": 1
+    },
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "background_images": [],
+    "fonts": [
+      "https://mixpost.app/build/assets/Onest-SemiBold-AVEYKtMM.woff2",
+      "https://mixpost.app/build/assets/Onest-Bold-DFgqEAZP.woff2",
+      "https://mixpost.app/build/assets/Onest-Medium-C4rcCie6.woff2",
+      "https://mixpost.app/build/assets/Onest-Regular-BJZZ4s_i.woff2"
+    ],
+    "images": [],
+    "inline_scripts": 12,
+    "requests": [
+      {
+        "bytes": 34918,
+        "type": "link",
+        "url": "https://mixpost.app/build/assets/app-BzPu8_Vt.css"
+      },
+      {
+        "bytes": 6961,
+        "type": "link",
+        "url": "https://mixpost.app/build/assets/app-CMtD9Rdu.css"
+      },
+      {
+        "bytes": 128166,
+        "type": "other",
+        "url": "https://mixpost.app/build/assets/app-BGp4uUmn.js"
+      },
+      {
+        "bytes": 0,
+        "type": "script",
+        "url": "https://altin.inovector.com/js/embed.js"
+      },
+      {
+        "bytes": 0,
+        "type": "script",
+        "url": "https://analytics.inovector.com/matomo.js"
+      },
+      {
+        "bytes": 0,
+        "type": "script",
+        "url": "https://www.googletagmanager.com/gtm.js"
+      },
+      {
+        "bytes": 0,
+        "type": "script",
+        "url": "https://support.inovector.com/packs/js/sdk.js"
+      },
+      {
+        "bytes": 37920,
+        "type": "css",
+        "url": "https://mixpost.app/build/assets/Onest-SemiBold-AVEYKtMM.woff2"
+      },
+      {
+        "bytes": 37896,
+        "type": "css",
+        "url": "https://mixpost.app/build/assets/Onest-Bold-DFgqEAZP.woff2"
+      },
+      {
+        "bytes": 37288,
+        "type": "css",
+        "url": "https://mixpost.app/build/assets/Onest-Medium-C4rcCie6.woff2"
+      },
+      {
+        "bytes": 35968,
+        "type": "css",
+        "url": "https://mixpost.app/build/assets/Onest-Regular-BJZZ4s_i.woff2"
+      },
+      {
+        "bytes": 0,
+        "type": "iframe",
+        "url": "https://support.inovector.com/widget"
+      },
+      {
+        "bytes": 0,
+        "type": "beacon",
+        "url": "https://analytics.inovector.com/matomo.php"
+      },
+      {
+        "bytes": 0,
+        "type": "script",
+        "url": "https://www.googletagmanager.com/gtag/js"
+      },
+      {
+        "bytes": 99177,
+        "type": "script",
+        "url": "https://connect.facebook.net/en_US/fbevents.js"
+      },
+      {
+        "bytes": 0,
+        "type": "script",
+        "url": "https://analytics.ahrefs.com/analytics.js"
+      },
+      {
+        "bytes": 161278,
+        "type": "script",
+        "url": "https://connect.facebook.net/signals/config/1884622776029034"
+      },
+      {
+        "bytes": 0,
+        "type": "fetch",
+        "url": "https://www.google-analytics.com/g/collect"
+      },
+      {
+        "bytes": 0,
+        "type": "beacon",
+        "url": "https://analytics.inovector.com/matomo.php"
+      },
+      {
+        "bytes": 1862,
+        "type": "other",
+        "url": "https://mixpost.app/favicon.ico"
+      },
+      {
+        "bytes": 0,
+        "type": "fetch",
+        "url": "https://www.google-analytics.com/g/collect"
+      },
+      {
+        "bytes": 0,
+        "type": "beacon",
+        "url": "https://analytics.inovector.com/matomo.php"
+      }
+    ],
+    "scripts": [
+      "https://connect.facebook.net/signals/config/1884622776029034?v=2.9.442&r=stable&domain=mixpost.app&hme=c97a47f1e76c62dde8dda24b5deedf53964e725149daf3171ca373767bd2e783&ex_m=119%2C243%2C172%2C27%2C82%2C83%2C163%2C78%2C77%2C11%2C182%2C102%2C20%2C154%2C142%2C46%2C85%2C90%2C184%2C111%2C150%2C177%2C8%2C4%2C5%2C7%2C6%2C3%2C103%2C116%2C162%2C72%2C186%2C110%2C185%2C212%2C264%2C37%2C84%2C285%2C284%2C283%2C14%2C25%2C28%2C40%2C62%2C118%2C68%2C10%2C73%2C112%2C113%2C114%2C120%2C145%2C38%2C36%2C147%2C148%2C149%2C144%2C143%2C173%2C86%2C176%2C174%2C175%2C57%2C69%2C67%2C138%2C19%2C180%2C52%2C336%2C337%2C338%2C335%2C32%2C17%2C31%2C18%2C33%2C34%2C35%2C55%2C164%2C87%2C127%2C22%2C24%2C51%2C47%2C49%2C48%2C95%2C104%2C108%2C125%2C161%2C165%2C53%2C126%2C29%2C26%2C134%2C79%2C43%2C167%2C166%2C168%2C158%2C156%2C30%2C42%2C66%2C124%2C179%2C80%2C21%2C129%2C93%2C76%2C23%2C97%2C98%2C131%2C96%2C152%2C151%2C155%2C109%2C178%2C181%2C41%2C352%2C354%2C375%2C257%2C239%2C70%2C240%2C238%2C378%2C369%2C59%2C258%2C122%2C146%2C92%2C136%2C61%2C54%2C56%2C128%2C135%2C141%2C140%2C65%2C74%2C169%2C88%2C89%2C130%2C44%2C39%2C60%2C63%2C115%2C183%2C1%2C139%2C16%2C137%2C12%2C2%2C64%2C105%2C15%2C75%2C71%2C133%2C101%2C100%2C188%2C189%2C106%2C107%2C9%2C117%2C187%2C58%2C159%2C99%2C91%2C81%2C132%2C121%2C170%2C50%2C160%2C0%2C94%2C153%2C157%2C171%2C45%2C123%2C13%2C190",
+      "https://connect.facebook.net/en_US/fbevents.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-ZGGC5LGQMH&cx=c&gtm=4e6c21",
+      "https://support.inovector.com/packs/js/sdk.js",
+      "https://www.googletagmanager.com/gtm.js?id=GTM-N26W8NBQ",
+      "https://analytics.inovector.com/matomo.js",
+      "https://mixpost.app/build/assets/app-BGp4uUmn.js",
+      "https://altin.inovector.com/js/embed.js?site_key=7b5e2c82-f8c2-4f10-8aa8-44c2ad698de3",
+      "https://analytics.ahrefs.com/analytics.js"
+    ],
+    "stylesheets": [
+      "https://mixpost.app/build/assets/app-BzPu8_Vt.css",
+      "https://mixpost.app/build/assets/app-CMtD9Rdu.css"
+    ]
+  },
+  "breakpoints": [
+    {
+      "count": 1,
+      "px": 384,
+      "query": "min-width 384px"
+    },
+    {
+      "count": 2,
+      "px": 448,
+      "query": "min-width 448px"
+    },
+    {
+      "count": 1,
+      "px": 512,
+      "query": "min-width 512px"
+    },
+    {
+      "count": 3,
+      "px": 640,
+      "query": "max-width 640px"
+    },
+    {
+      "count": 3,
+      "px": 640,
+      "query": "min-width 640px"
+    },
+    {
+      "count": 2,
+      "px": 667,
+      "query": "min-width 667px"
+    },
+    {
+      "count": 1,
+      "px": 667,
+      "query": "max-width 667px"
+    },
+    {
+      "count": 3,
+      "px": 768,
+      "query": "min-width 768px"
+    },
+    {
+      "count": 1,
+      "px": 992,
+      "query": "min-width 992px"
+    },
+    {
+      "count": 18,
+      "px": 1024,
+      "query": "min-width 1024px"
+    },
+    {
+      "count": 1,
+      "px": 1200,
+      "query": "min-width 1200px"
+    },
+    {
+      "count": 19,
+      "px": 1280,
+      "query": "min-width 1280px"
+    },
+    {
+      "count": 9,
+      "px": 1536,
+      "query": "min-width 1536px"
+    }
+  ],
+  "design": {
+    "backgrounds": [
+      {
+        "count": 3,
+        "value": "#4f46bb1a"
+      },
+      {
+        "count": 2,
+        "value": "#ffffff40"
+      },
+      {
+        "count": 2,
+        "value": "#0000001a"
+      },
+      {
+        "count": 2,
+        "value": "#4f46bb"
+      },
+      {
+        "count": 1,
+        "value": "#fbf3e9"
+      },
+      {
+        "count": 1,
+        "value": "#4e45ba1a"
+      },
+      {
+        "count": 1,
+        "value": "#5046bb80"
+      },
+      {
+        "count": 1,
+        "value": "#4e4ec40d"
+      },
+      {
+        "count": 1,
+        "value": "#66441e"
+      },
+      {
+        "count": 1,
+        "value": "#00000008"
+      }
+    ],
+    "css_variables": {
+      "--animate-bounce": "bounce 1s infinite",
+      "--animate-flow-x": "flow-x 2.4s linear infinite",
+      "--animate-flow-y": "flow-y 2.4s linear infinite",
+      "--animate-ping": "ping 1s cubic-bezier(0,0,.2,1)infinite",
+      "--animate-pulse": "pulse 2s cubic-bezier(.4,0,.6,1)infinite",
+      "--animate-spin": "spin 1s linear infinite",
+      "--aspect-video": "16/9",
+      "--blur-mixpost": "21.15px",
+      "--breakpoint-2xl": "96rem",
+      "--breakpoint-xl": "80rem",
+      "--cc-bg": "#fff",
+      "--cc-btn-border-radius": ".4rem",
+      "--cc-btn-primary-bg": "#30363c",
+      "--cc-font-family": "-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Sego",
+      "--cc-link-color": "var(--cc-btn-primary-bg)",
+      "--cc-modal-border-radius": ".5rem",
+      "--cc-modal-margin": "1rem",
+      "--cc-modal-transition-duration": ".25s",
+      "--cc-primary-color": "#2c2f31",
+      "--cc-secondary-color": "#5e6266",
+      "--cc-z-index": "2147483647",
+      "--color-accent-negative": "var(--color-red-500)",
+      "--color-accent-positive": "var(--color-green-500)",
+      "--color-amber-100": "oklch(96.2% .059 95.617)",
+      "--color-amber-200": "oklch(92.4% .12 95.746)",
+      "--color-amber-300": "oklch(87.9% .169 91.605)",
+      "--color-amber-400": "oklch(82.8% .189 84.429)",
+      "--color-amber-800": "oklch(47.3% .137 46.201)",
+      "--color-aqua-100": "#d8eaff",
+      "--color-aqua-500": "#3e94ff",
+      "--color-aqua-700": "#255999",
+      "--color-bg-btn-special": "#4f46bb00",
+      "--color-bg-container-alert-danger": "var(--color-accent-negative)",
+      "--color-bg-container-alert-neutral": "#cc893d1a",
+      "--color-bg-container-alert-success": "var(--color-accent-positive)",
+      "--color-bg-container-mirrored-faded": "var(--color-black-alpha-3)",
+      "--color-bg-container-mirrored-light": "var(--color-black-alpha-5)",
+      "--color-bg-container-neutral-light": "var(--color-black-alpha-5)",
+      "--color-bg-container-neutral-pale": "var(--color-black-alpha-10)",
+      "--color-bg-container-primary": "var(--color-primary-indigo)",
+      "--color-bg-container-secondary": "#4f46bb1a",
+      "--color-bg-container-tinted-indigo": "#4f46bb1a",
+      "--color-bg-page-base": "var(--color-light-bg)",
+      "--color-bg-page-elevated": "var(--color-white-alpha-25)",
+      "--color-black": "#000",
+      "--color-black-alpha-10": "#0000001a",
+      "--color-black-alpha-15": "#00000026",
+      "--color-black-alpha-20": "#0003",
+      "--color-black-alpha-3": "#00000008",
+      "--color-black-alpha-35": "#00000059",
+      "--color-black-alpha-40": "#0006",
+      "--color-black-alpha-5": "#0000000d",
+      "--color-blue-100": "oklch(93.2% .032 255.585)",
+      "--color-blue-300": "oklch(80.9% .105 251.813)",
+      "--color-blue-400": "oklch(70.7% .165 254.624)",
+      "--color-blue-500": "oklch(62.3% .214 259.815)",
+      "--color-blue-600": "oklch(54.6% .245 262.881)",
+      "--color-blue-700": "oklch(48.8% .243 264.376)",
+      "--color-blue-800": "oklch(42.4% .199 265.638)",
+      "--color-blue-900": "oklch(37.9% .146 265.522)",
+      "--color-bluesky": "#0285ff",
+      "--color-border-alert-danger": "var(--color-red-600)",
+      "--color-border-focus": "var(--color-cyan-core-500)",
+      "--color-border-light-neutral": "var(--color-black-alpha-5)",
+      "--color-border-medium-neutral": "var(--color-black-alpha-20)",
+      "--color-border-medium-tinted": "#4f46bb33",
+      "--color-border-pale-neutral": "var(--color-black-alpha-10)",
+      "--color-cyan-100": "oklch(95.6% .045 203.388)",
+      "--color-cyan-200": "oklch(91.7% .08 205.041)",
+      "--color-cyan-300": "oklch(86.5% .127 207.078)",
+      "--color-cyan-400": "oklch(78.9% .154 211.53)",
+      "--color-cyan-50": "oklch(98.4% .019 200.873)",
+      "--color-cyan-500": "oklch(71.5% .143 215.221)",
+      "--color-cyan-600": "oklch(60.9% .126 221.723)",
+      "--color-cyan-700": "oklch(52% .105 223.128)",
+      "--color-cyan-900": "oklch(39.8% .07 227.392)",
+      "--color-cyan-core-500": "#84e9f5",
+      "--color-cyan-core-700": "#4f8c93",
+      "--color-dark-bg": "#160e04",
+      "--color-dark-fg": "var(--color-orange-core-800)",
+      "--color-dark-fg-muted": "#66441ecc",
+      "--color-emerald-400": "oklch(76.5% .177 163.223)",
+      "--color-emerald-50": "oklch(97.9% .021 166.113)",
+      "--color-emerald-500": "oklch(69.6% .17 162.48)",
+      "--color-emerald-600": "oklch(59.6% .145 163.225)",
+      "--color-facebook": "#1877f2",
+      "--color-fg-alert-danger": "var(--color-red-50)",
+      "--color-fg-alert-success": "var(--color-green-50)",
+      "--color-fg-alert-success-inverted": "var(--color-green-600)",
+      "--color-fg-decorator-indigo": "var(--color-indigo-core-500)",
+      "--color-fg-decorator-orange": "var(--color-orange-core-600)",
+      "--color-fg-indigo-primary": "var(--color-indigo-core-600)",
+      "--color-fg-indigo-secondary": "var(--color-indigo-core-400)",
+      "--color-fg-light": "var(--color-black-alpha-35)",
+      "--color-fg-neutral-primary": "var(--color-light-fg)",
+      "--color-fg-neutral-secondary": "var(--color-light-fg-muted)",
+      "--color-gray-100": "#f5f5f5",
+      "--color-gray-200": "#e5e5e5",
+      "--color-gray-300": "#d4d4d4",
+      "--color-gray-400": "#a3a3a3",
+      "--color-gray-50": "#fafafa",
+      "--color-gray-500": "#737373",
+      "--color-gray-600": "#525252",
+      "--color-gray-700": "#404040",
+      "--color-gray-800": "#262626",
+      "--color-gray-900": "#171717",
+      "--color-gray-950": "oklch(13% .028 261.692)",
+      "--color-green-100": "#ccf4e6",
+      "--color-green-200": "#99eacd",
+      "--color-green-300": "#66dfb4",
+      "--color-green-400": "#33d59b",
+      "--color-green-50": "#e6faf3",
+      "--color-green-500": "#00ca82",
+      "--color-green-600": "#00a268",
+      "--color-green-700": "#00794e",
+      "--color-green-800": "#005134",
+      "--color-green-900": "#00281a",
+      "--color-indigo-100": "oklch(93% .034 272.788)",
+      "--color-indigo-200": "oklch(87% .065 274.039)",
+      "--color-indigo-300": "oklch(78.5% .115 274.713)",
+      "--color-indigo-400": "oklch(67.3% .182 276.935)",
+      "--color-indigo-50": "oklch(96.2% .018 272.314)",
+      "--color-indigo-500": "oklch(58.5% .233 277.117)",
+      "--color-indigo-600": "oklch(51.1% .262 276.966)",
+      "--color-indigo-700": "oklch(45.7% .24 277.023)",
+      "--color-indigo-800": "oklch(39.8% .195 277.366)",
+      "--color-indigo-900": "oklch(35.9% .144 278.697)",
+      "--color-indigo-core-400": "#7069c8",
+      "--color-indigo-core-500": "#4f46bb",
+      "--color-indigo-core-600": "#3f3896",
+      "--color-indigo-core-900": "#100e25",
+      "--color-instagram": "#e4405f",
+      "--color-light-bg": "#fbf3e9",
+      "--color-light-fg": "var(--color-orange-core-800)",
+      "--color-light-fg-muted": "#66441ecc",
+      "--color-lime-400": "oklch(84.1% .238 128.85)",
+      "--color-linkedin": "#0a66c2",
+      "--color-mastodon": "#6364ff",
+      "--color-orange-100": "#ffebd4",
+      "--color-orange-300": "#ffc37d",
+      "--color-orange-400": "#ffaf51",
+      "--color-orange-50": "#fff5e9",
+      "--color-orange-500": "#ff9b26",
+      "--color-orange-600": "#cc7c1e",
+      "--color-orange-700": "#995d17",
+      "--color-orange-core-400": "#ffbb6e",
+      "--color-orange-core-500": "#ffab4c",
+      "--color-orange-core-600": "#cc893d",
+      "--color-orange-core-800": "#66441e",
+      "--color-pink-400": "oklch(71.8% .202 349.761)",
+      "--color-pink-50": "oklch(97.1% .014 343.198)",
+      "--color-pink-500": "oklch(65.6% .241 354.308)",
+      "--color-pink-600": "oklch(59.2% .249 .584)",
+      "--color-pinterest": "#bd081c",
+      "--color-pixelfed": "#6366f1",
+      "--color-primary-cyan": "var(--color-cyan-core-500)",
+      "--color-primary-indigo": "var(--color-indigo-core-500)",
+      "--color-primary-orange": "var(--color-orange-core-500)",
+      "--color-purple-100": "#decff1",
+      "--color-purple-200": "#cfbaeb",
+      "--color-purple-400": "#b798e1",
+      "--color-purple-50": "#ebe3f7",
+      "--color-purple-500": "#a984dc",
+      "--color-purple-600": "#9c72d7",
+      "--color-purple-900": "#7437c6",
+      "--color-red-100": "#fedddd",
+      "--color-red-200": "#fdbbbb",
+      "--color-red-300": "#fd9898",
+      "--color-red-400": "#fc7676",
+      "--color-red-50": "#fee",
+      "--color-red-500": "#fb5454",
+      "--color-red-600": "#c94343",
+      "--color-red-700": "#973232",
+      "--color-red-800": "#642222",
+      "--color-red-900": "#321111",
+      "--color-red-950": "oklch(25.8% .092 26.042)",
+      "--color-sky-400": "oklch(74.6% .16 232.661)",
+      "--color-slate-200": "oklch(92.9% .013 255.508)",
+      "--color-slate-300": "oklch(86.9% .022 252.894)",
+      "--color-slate-400": "oklch(70.4% .04 256.788)",
+      "--color-slate-50": "oklch(98.4% .003 247.858)",
+      "--color-slate-500": "oklch(55.4% .046 257.417)",
+      "--color-slate-600": "oklch(44.6% .043 257.281)",
+      "--color-slate-700": "oklch(37.2% .044 257.287)",
+      "--color-slate-900": "oklch(20.8% .042 265.755)",
+      "--color-state-hover-cyan": "#84e9f533",
+      "--color-stone-500": "oklch(55.3% .013 58.071)",
+      "--color-stone-600": "oklch(44.4% .011 73.639)",
+      "--color-teal-400": "oklch(77.7% .152 181.912)",
+      "--color-teal-500": "oklch(70.4% .14 182.503)",
+      "--color-threads": "#000",
+      "--color-tiktok": "#000",
+      "--color-twitter": "#000",
+      "--color-white": "#fff",
+      "--color-white-alpha-0": "#fff0",
+      "--color-white-alpha-10": "#ffffff1a",
+      "--color-white-alpha-15": "#ffffff26",
+      "--color-white-alpha-20": "#fff3",
+      "--color-white-alpha-25": "#ffffff40",
+      "--color-white-alpha-35": "#ffffff59",
+      "--color-white-alpha-5": "#ffffff0d",
+      "--color-white-alpha-50": "#ffffff80",
+      "--color-white-alpha-55": "#ffffff8c",
+      "--color-white-alpha-80": "#fffc",
+      "--color-white-alpha-85": "#ffffffd9",
+      "--color-yellow-100": "oklch(97.3% .071 103.193)",
+      "--color-yellow-200": "oklch(94.5% .129 101.54)",
+      "--color-yellow-300": "oklch(90.5% .182 98.111)",
+      "--color-yellow-400": "oklch(85.2% .199 91.936)",
+      "--color-yellow-50": "oklch(98.7% .026 102.212)",
+      "--color-yellow-500": "oklch(79.5% .184 86.047)",
+      "--color-yellow-600": "oklch(68.1% .162 75.834)",
+      "--color-yellow-700": "oklch(55.4% .135 66.442)",
+      "--color-yellow-800": "oklch(47.6% .114 61.907)",
+      "--color-yellow-900": "oklch(42.1% .095 57.708)",
+      "--color-youtube": "red",
+      "--container-2xl": "42rem",
+      "--container-3xl": "48rem",
+      "--container-4xl": "56rem",
+      "--container-5xl": "64rem",
+      "--container-6xl": "72rem",
+      "--container-7xl": "80rem",
+      "--container-fluidity-l": "var(--container-7xl)",
+      "--container-fluidity-m": "var(--container-3xl)",
+      "--container-fluidity-s": "39rem",
+      "--container-lg": "32rem",
+      "--container-md": "28rem",
+      "--container-sm": "24rem",
+      "--container-xl": "36rem",
+      "--default-font-family": "var(--font-sans)",
+      "--default-mono-font-family": "var(--font-mono)",
+      "--default-transition-duration": ".15s",
+      "--default-transition-timing-function": "cubic-bezier(.4,0,.2,1)",
+      "--drop-shadow-lg": "0 4px 4px #00000026",
+      "--ease-in": "cubic-bezier(.4,0,1,1)",
+      "--ease-in-out": "cubic-bezier(.4,0,.2,1)",
+      "--ease-out": "cubic-bezier(0,0,.2,1)",
+      "--font-mono": "\"Inconsolata\",ui-monospace,monospace",
+      "--font-sans": "\"Onest\",ui-sans-serif,system-ui,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+      "--font-weight-black": "900",
+      "--font-weight-bold": "700",
+      "--font-weight-extrabold": "800",
+      "--font-weight-medium": "500",
+      "--font-weight-normal": "400",
+      "--font-weight-semibold": "600",
+      "--leading-loose": "2",
+      "--leading-normal": "1.5",
+      "--leading-relaxed": "1.625",
+      "--leading-tight": "1.25",
+      "--radius-2xl": "1rem",
+      "--radius-lg": ".5rem",
+      "--radius-md": ".375rem",
+      "--radius-pill": "62.4375rem",
+      "--radius-sm": ".25rem",
+      "--radius-xl": ".75rem",
+      "--spacing": ".25rem",
+      "--spacing-base": "1.5rem",
+      "--spacing-l": "3rem",
+      "--spacing-m": "1.125rem",
+      "--spacing-s": ".75rem",
+      "--spacing-xl": "4rem",
+      "--spacing-xs": ".5rem",
+      "--spacing-xxs": ".25rem",
+      "--text-2xl": "1.5rem",
+      "--text-2xl--letter-spacing": "-.03rem",
+      "--text-2xl--line-height": "2rem",
+      "--text-3xl": "1.875rem",
+      "--text-3xl--letter-spacing": "-.075rem",
+      "--text-3xl--line-height": "2.375rem",
+      "--text-4xl": "2.25rem",
+      "--text-4xl--letter-spacing": "-.09rem",
+      "--text-4xl--line-height": "2.75rem",
+      "--text-5xl": "3rem",
+      "--text-5xl--letter-spacing": "-.06rem",
+      "--text-5xl--line-height": "3.5rem",
+      "--text-6xl": "4rem",
+      "--text-6xl--letter-spacing": "-.16rem",
+      "--text-6xl--line-height": "4.5rem",
+      "--text-9xl": "8rem",
+      "--text-9xl--line-height": "1",
+      "--text-base": "1rem",
+      "--text-base--letter-spacing": "-.02rem",
+      "--text-base--line-height": "1.5rem",
+      "--text-lg": "1.125rem",
+      "--text-lg--letter-spacing": "-.0225rem",
+      "--text-lg--line-height": "1.75rem",
+      "--text-sm": ".875rem",
+      "--text-sm--letter-spacing": "-.0175rem",
+      "--text-sm--line-height": "1.375rem",
+      "--text-xl": "1.25rem",
+      "--text-xl--letter-spacing": "-.025rem",
+      "--text-xl--line-height": "1.75rem",
+      "--text-xs": ".75rem",
+      "--text-xs--letter-spacing": "-.015rem",
+      "--text-xs--line-height": "1.125rem",
+      "--tracking-normal": "0em",
+      "--tracking-tight": "-.025em",
+      "--tracking-wide": ".025em",
+      "--tracking-wider": ".05em",
+      "--tracking-widest": ".1em"
+    },
+    "font_faces": [
+      {
+        "family": "Onest",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Onest",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "500"
+      },
+      {
+        "family": "Onest",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Onest",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "700"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 11,
+        "value": "12px"
+      },
+      {
+        "count": 7,
+        "value": "16px"
+      },
+      {
+        "count": 1,
+        "value": "30px"
+      },
+      {
+        "count": 1,
+        "value": "14px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 11,
+        "value": "400"
+      },
+      {
+        "count": 5,
+        "value": "700"
+      },
+      {
+        "count": 3,
+        "value": "500"
+      },
+      {
+        "count": 1,
+        "value": "600"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 20,
+        "value": "Onest, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 3,
+        "value": "768px"
+      },
+      {
+        "count": 2,
+        "value": "624px"
+      }
+    ],
+    "radii": [
+      {
+        "count": 1,
+        "value": "0px 999px 999px 0px"
+      },
+      {
+        "count": 1,
+        "value": "100px"
+      }
+    ],
+    "shadows": [
+      {
+        "count": 2,
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 1px 1px 1px 0px, rgba(0, 0, 0, 0.09) 2px 2px 1px 0px inset"
+      },
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 1px 1px 1px 0px, rgba(0, 0, 0, 0.09) 2px 2px 1px 0px inset"
+      },
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0.16) 0px 8px 24px 0px"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 35,
+        "value": "12px"
+      },
+      {
+        "count": 24,
+        "value": "4px"
+      },
+      {
+        "count": 12,
+        "value": "64px"
+      },
+      {
+        "count": 12,
+        "value": "2px"
+      },
+      {
+        "count": 11,
+        "value": "24px"
+      },
+      {
+        "count": 9,
+        "value": "10px"
+      },
+      {
+        "count": 3,
+        "value": "48px"
+      },
+      {
+        "count": 2,
+        "value": "18px"
+      },
+      {
+        "count": 2,
+        "value": "20px"
+      },
+      {
+        "count": 1,
+        "value": "6px"
+      },
+      {
+        "count": 1,
+        "value": "8px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 8,
+        "value": "#7069c8"
+      },
+      {
+        "count": 7,
+        "value": "#66441e"
+      },
+      {
+        "count": 3,
+        "value": "#3f3896"
+      },
+      {
+        "count": 1,
+        "value": "#66441ecc"
+      },
+      {
+        "count": 1,
+        "value": "#ebe3f7e6"
+      }
+    ]
+  },
+  "forms": [
+    {
+      "action": "https://mixpost.app/login",
+      "fields": [
+        {
+          "label": "",
+          "name": "_token",
+          "placeholder": "",
+          "required": false,
+          "tag": "input",
+          "type": "hidden"
+        },
+        {
+          "label": "Email",
+          "name": "email",
+          "placeholder": "",
+          "required": true,
+          "tag": "input",
+          "type": "email"
+        },
+        {
+          "label": "Password",
+          "name": "password",
+          "placeholder": "",
+          "required": true,
+          "tag": "input",
+          "type": "password"
+        },
+        {
+          "label": "Remember me",
+          "name": "remember",
+          "placeholder": "",
+          "required": false,
+          "tag": "input",
+          "type": "checkbox"
+        },
+        {
+          "label": "",
+          "name": "",
+          "placeholder": "",
+          "required": false,
+          "tag": "button",
+          "type": "submit"
+        }
+      ],
+      "method": "post"
+    }
+  ],
+  "headings": [
+    {
+      "level": 1,
+      "text": "Log in or sign up in seconds"
+    }
+  ],
+  "health": {
+    "errors": [],
+    "failed_requests": [
+      {
+        "error": "net::ERR_BLOCKED_BY_ORB",
+        "type": "Script",
+        "url": "https://altin.inovector.com/js/embed.js"
+      }
+    ]
+  },
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [
+        {
+          "h": 102,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 1425,
+          "y": 0
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              64,
+              64
+            ],
+            "w": 768,
+            "x": 329
+          },
+          "h": 812,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "main",
+          "w": 1425,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              64,
+              64
+            ],
+            "w": 768,
+            "x": 329
+          },
+          "h": 812,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            64,
+            0,
+            64
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 1425,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              12,
+              12
+            ],
+            "w": 768,
+            "x": 329
+          },
+          "h": 125,
+          "pad": [
+            0,
+            64,
+            0,
+            64
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 1425,
+          "y": 914
+        }
+      ],
+      "page_h": 1039,
+      "page_w": 1425,
+      "type": {
+        "body": 12,
+        "h1": 30,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [
+        {
+          "h": 102,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 753,
+          "y": 0
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              24,
+              24
+            ],
+            "w": 705,
+            "x": 24
+          },
+          "h": 732,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "main",
+          "w": 753,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              24,
+              24
+            ],
+            "w": 705,
+            "x": 24
+          },
+          "h": 732,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            24,
+            0,
+            24
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 753,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              12,
+              12
+            ],
+            "w": 705,
+            "x": 24
+          },
+          "h": 125,
+          "pad": [
+            0,
+            24,
+            0,
+            24
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 753,
+          "y": 834
+        }
+      ],
+      "page_h": 959,
+      "page_w": 753,
+      "type": {
+        "body": 12,
+        "h1": 30,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 768
+    },
+    {
+      "blocks": [
+        {
+          "h": 102,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 390,
+          "y": 0
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              24,
+              24
+            ],
+            "w": 342,
+            "x": 24
+          },
+          "h": 788,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "main",
+          "w": 390,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              24,
+              24
+            ],
+            "w": 342,
+            "x": 24
+          },
+          "h": 788,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            24,
+            0,
+            24
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 390,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              12,
+              12
+            ],
+            "w": 342,
+            "x": 24
+          },
+          "h": 125,
+          "pad": [
+            0,
+            24,
+            0,
+            24
+          ],
+          "per_row": 3,
+          "tag": "footer",
+          "w": 390,
+          "y": 890
+        }
+      ],
+      "page_h": 1015,
+      "page_w": 390,
+      "type": {
+        "body": 12,
+        "h1": 30,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 390
+    }
+  ],
+  "links": [
+    {
+      "href": "https://mixpost.app/",
+      "text": "Mixpost"
+    },
+    {
+      "href": "https://mixpost.app/auth/google",
+      "text": "Continue with Google"
+    },
+    {
+      "href": "https://mixpost.app/auth/facebook",
+      "text": "Continue with Facebook"
+    },
+    {
+      "href": "https://mixpost.app/auth/github",
+      "text": "Continue with GitHub"
+    },
+    {
+      "href": "https://mixpost.app/forgot-password",
+      "text": "Forgot password?"
+    },
+    {
+      "href": "https://mixpost.app/terms-of-use",
+      "text": "Terms of Use"
+    },
+    {
+      "href": "https://mixpost.app/privacy-policy",
+      "text": "Privacy Policy"
+    },
+    {
+      "href": "https://mixpost.app/register",
+      "text": "Create an account"
+    },
+    {
+      "href": "https://mixpost.app/terms-of-use",
+      "text": "Terms of use"
+    },
+    {
+      "href": "https://mixpost.app/privacy-policy",
+      "text": "Privacy Policy"
+    },
+    {
+      "href": "https://inovector.com/?utm_source=mixpost.app&utm_medium=referral&utm_campaign=website_footer&utm_content=built_by",
+      "text": "Inovector"
+    }
+  ],
+  "meta": {
+    "description": "Log in to your Mixpost account to access Mixpost Cloud or manage your self-hosted licenses and purchases. Secure login with email or social authentication.",
+    "icons": [
+      "https://mixpost.app/favicon.ico",
+      "https://mixpost.app/favicon.ico"
+    ],
+    "og_image": "https://mixpost.app/img/opengraph.png",
+    "og_title": "Log In to Your Account",
+    "theme_color": "#4F46BB"
+  },
+  "outline": [
+    {
+      "box": {
+        "h": 102,
+        "w": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "class": "w-full inset-x-0",
+      "color": "#000000",
+      "depth": 3,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 53,
+        "w": 155,
+        "x": 635,
+        "y": 24
+      },
+      "class": "block",
+      "color": "#000000",
+      "depth": 6,
+      "font": "16px 400",
+      "href": "https://mixpost.app/",
+      "tag": "a"
+    },
+    {
+      "box": {
+        "h": 53,
+        "w": 155,
+        "x": 635,
+        "y": 24
+      },
+      "color": "#000000",
+      "depth": 7,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 812,
+        "w": 1425,
+        "x": 0,
+        "y": 102
+      },
+      "class": "grow flex flex-col",
+      "color": "#000000",
+      "depth": 3,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "main"
+    },
+    {
+      "box": {
+        "h": 812,
+        "w": 1425,
+        "x": 0,
+        "y": 102
+      },
+      "class": "padding-x_var_xl flex flex-col grow",
+      "color": "#000000",
+      "depth": 4,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 38,
+        "w": 624,
+        "x": 401,
+        "y": 166
+      },
+      "class": "typo-h1-style text-fg-neutral-primary font-semibold typo-h2-size!",
+      "color": "#66441e",
+      "depth": 8,
+      "font": "30px 600",
+      "tag": "h1",
+      "text": "Log in or sign up in seconds"
+    },
+    {
+      "background": "#4f46bb1a",
+      "box": {
+        "h": 48,
+        "w": 624,
+        "x": 401,
+        "y": 252
+      },
+      "class": "inline-flex items-center font-bold tracking-[-0.03125rem] gap-xxs transition-colors ease-in-out duration-200 p-s text-ba",
+      "color": "#3f3896",
+      "depth": 11,
+      "font": "16px 700",
+      "href": "https://mixpost.app/auth/google",
+      "tag": "a",
+      "text": "Continue with Google"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 619,
+        "y": 266
+      },
+      "color": "#3f3896",
+      "depth": 13,
+      "font": "16px 700",
+      "tag": "svg"
+    },
+    {
+      "background": "#4f46bb1a",
+      "box": {
+        "h": 48,
+        "w": 624,
+        "x": 401,
+        "y": 312
+      },
+      "class": "inline-flex items-center font-bold tracking-[-0.03125rem] gap-xxs transition-colors ease-in-out duration-200 p-s text-ba",
+      "color": "#3f3896",
+      "depth": 11,
+      "font": "16px 700",
+      "href": "https://mixpost.app/auth/facebook",
+      "tag": "a",
+      "text": "Continue with Facebook"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 609,
+        "y": 326
+      },
+      "color": "#3f3896",
+      "depth": 13,
+      "font": "16px 700",
+      "tag": "svg"
+    },
+    {
+      "background": "#4f46bb1a",
+      "box": {
+        "h": 48,
+        "w": 624,
+        "x": 401,
+        "y": 372
+      },
+      "class": "inline-flex items-center font-bold tracking-[-0.03125rem] gap-xxs transition-colors ease-in-out duration-200 p-s text-ba",
+      "color": "#3f3896",
+      "depth": 11,
+      "font": "16px 700",
+      "href": "https://mixpost.app/auth/github",
+      "tag": "a",
+      "text": "Continue with GitHub"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 619,
+        "y": 386
+      },
+      "color": "#3f3896",
+      "depth": 13,
+      "font": "16px 700",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 330,
+        "w": 624,
+        "x": 401,
+        "y": 472
+      },
+      "class": "flex flex-col gap-base w-full",
+      "color": "#000000",
+      "depth": 9,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "form"
+    },
+    {
+      "box": {
+        "h": 50,
+        "w": 624,
+        "x": 401,
+        "y": 494
+      },
+      "class": "border-border-medium-neutral shadow-input p-s border bg-transparent focus:bg-white focus:border-transparent ring-0 focus",
+      "color": "#000000",
+      "depth": 12,
+      "font": "16px 400",
+      "id": "email",
+      "name": "email",
+      "placeholder": "",
+      "tag": "input",
+      "type": "email"
+    },
+    {
+      "box": {
+        "h": 50,
+        "w": 624,
+        "x": 401,
+        "y": 590
+      },
+      "class": "border-border-medium-neutral shadow-input p-s border bg-transparent focus:bg-white focus:border-transparent ring-0 focus",
+      "color": "#000000",
+      "depth": 12,
+      "font": "16px 400",
+      "id": "password",
+      "name": "password",
+      "placeholder": "",
+      "tag": "input",
+      "type": "password"
+    },
+    {
+      "background": "#00000008",
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 401,
+        "y": 668
+      },
+      "class": "p-xxs bg-bg-container-mirrored-faded border border-border-pale-neutral shadow-input focus:ring-3 focus:ring-offset-0 tex",
+      "color": "#66441e",
+      "depth": 13,
+      "font": "16px 400",
+      "id": "remember_me",
+      "name": "remember",
+      "placeholder": "",
+      "tag": "input",
+      "type": "checkbox"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 136,
+        "x": 889,
+        "y": 664
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 12,
+      "font": "16px 400",
+      "href": "https://mixpost.app/forgot-password",
+      "tag": "a",
+      "text": "Forgot password?"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 624,
+        "x": 401,
+        "y": 712
+      },
+      "class": "text-xs text-fg-neutral-secondary w-full",
+      "color": "#66441ecc",
+      "depth": 10,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "By continuing, you agree to our Terms of Use and Privacy Policy"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 70,
+        "x": 572,
+        "y": 713
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 11,
+      "font": "12px 400",
+      "href": "https://mixpost.app/terms-of-use",
+      "tag": "a",
+      "text": "Terms of Use"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 75,
+        "x": 669,
+        "y": 713
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 11,
+      "font": "12px 400",
+      "href": "https://mixpost.app/privacy-policy",
+      "tag": "a",
+      "text": "Privacy Policy"
+    },
+    {
+      "background": "#4f46bb",
+      "box": {
+        "h": 48,
+        "w": 624,
+        "x": 401,
+        "y": 754
+      },
+      "class": "inline-flex items-center font-bold tracking-[-0.03125rem] gap-xxs transition-colors ease-in-out duration-200 p-s text-ba",
+      "color": "#ebe3f7e6",
+      "depth": 10,
+      "font": "16px 700",
+      "tag": "button",
+      "text": "Log In"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 624,
+        "x": 401,
+        "y": 826
+      },
+      "class": "text-base text-fg-neutral-primary text-center w-full mt-base",
+      "color": "#66441e",
+      "depth": 9,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Create an account"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 135,
+        "x": 645,
+        "y": 827
+      },
+      "class": "link font-bold",
+      "color": "#7069c8",
+      "depth": 10,
+      "font": "16px 700",
+      "href": "https://mixpost.app/register",
+      "tag": "a",
+      "text": "Create an account"
+    },
+    {
+      "box": {
+        "h": 125,
+        "w": 1425,
+        "x": 0,
+        "y": 914
+      },
+      "class": "footer padding-x_var_xl border-t border-t-border-pale-neutral",
+      "color": "#000000",
+      "depth": 3,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "footer"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 742,
+        "x": 342,
+        "y": 939
+      },
+      "class": "flex flex-wrap items-center justify-center gap-x-base gap-y-xs mb-s text-xs",
+      "color": "#000000",
+      "depth": 5,
+      "display": "flex",
+      "flex": "row",
+      "font": "12px 400",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 68,
+        "x": 575,
+        "y": 940
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 7,
+      "font": "12px 400",
+      "href": "https://mixpost.app/terms-of-use",
+      "tag": "a",
+      "text": "Terms of use"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 75,
+        "x": 668,
+        "y": 940
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 7,
+      "font": "12px 400",
+      "href": "https://mixpost.app/privacy-policy",
+      "tag": "a",
+      "text": "Privacy Policy"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 83,
+        "x": 767,
+        "y": 939
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 7,
+      "font": "12px 400",
+      "tag": "button",
+      "text": "Cookie settings"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 51,
+        "x": 742,
+        "y": 997
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 7,
+      "font": "12px 400",
+      "href": "https://inovector.com/?utm_source=mixpost.app&utm_medium=referral&utm_campaign=website_footer&utm_content=built_by",
+      "tag": "a",
+      "text": "Inovector"
+    },
+    {
+      "background": "#4f46bb",
+      "box": {
+        "h": 64,
+        "w": 64,
+        "x": 1341,
+        "y": 816
+      },
+      "class": "woot-widget-bubble woot-elements--right",
+      "color": "#000000",
+      "depth": 3,
+      "font": "16px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 24,
+        "x": 1361,
+        "y": 836
+      },
+      "color": "#000000",
+      "depth": 4,
+      "font": "16px 400",
+      "id": "woot-widget-bubble-icon",
+      "tag": "svg"
+    }
+  ],
+  "page": {
+    "h": 1039,
+    "w": 1425
+  },
+  "text": "Log in or sign up in seconds Continue with Google Continue with Facebook Continue with GitHub Or, sign in with email. Email Password Remember me Forgot password? By continuing, you agree to our Terms of Use and Privacy Policy Log In Create an account Terms of use Privacy Policy Cookie settings © 2026 Mixpost. All rights reserved. Built and backed by Inovector",
+  "title": "Log In to Your Account",
+  "unreadable_stylesheets": 0,
+  "url": "https://mixpost.app/login",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "/p",
+    "slug": "p",
+    "url": "https://cloud.mixpost.app/p"
+  },
+  {
+    "path": "/p/auth/sso/redirect",
+    "slug": "p-auth-sso-redirect",
+    "url": "https://cloud.mixpost.app/p/auth/sso/redirect"
+  }
+]

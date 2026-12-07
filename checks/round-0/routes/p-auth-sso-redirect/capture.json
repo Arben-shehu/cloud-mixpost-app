@@ -1,0 +1,1209 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {
+      "banner": 1,
+      "contentinfo": 1,
+      "main": 1
+    },
+    "lang": "en",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "background_images": [],
+    "fonts": [
+      "http://127.0.0.1:65522/fonts/onest-600.woff2",
+      "http://127.0.0.1:65522/fonts/onest-700.woff2",
+      "http://127.0.0.1:65522/fonts/onest-400.woff2",
+      "http://127.0.0.1:65522/fonts/onest-500.woff2"
+    ],
+    "images": [],
+    "inline_scripts": 1,
+    "requests": [
+      {
+        "bytes": 15712,
+        "type": "css",
+        "url": "http://127.0.0.1:65522/fonts/onest-600.woff2"
+      },
+      {
+        "bytes": 15788,
+        "type": "css",
+        "url": "http://127.0.0.1:65522/fonts/onest-700.woff2"
+      },
+      {
+        "bytes": 15048,
+        "type": "css",
+        "url": "http://127.0.0.1:65522/fonts/onest-400.woff2"
+      },
+      {
+        "bytes": 15648,
+        "type": "css",
+        "url": "http://127.0.0.1:65522/fonts/onest-500.woff2"
+      }
+    ],
+    "scripts": [],
+    "stylesheets": []
+  },
+  "breakpoints": [
+    {
+      "count": 1,
+      "px": 640,
+      "query": "min-width 640px"
+    },
+    {
+      "count": 1,
+      "px": 1023,
+      "query": "max-width 1023px"
+    },
+    {
+      "count": 3,
+      "px": 1024,
+      "query": "min-width 1024px"
+    }
+  ],
+  "design": {
+    "backgrounds": [
+      {
+        "count": 3,
+        "value": "#4f46bb1a"
+      },
+      {
+        "count": 2,
+        "value": "#fcf6ee"
+      },
+      {
+        "count": 2,
+        "value": "#4f46bb"
+      },
+      {
+        "count": 1,
+        "value": "#fbf3e9"
+      },
+      {
+        "count": 1,
+        "value": "#eae4e8"
+      },
+      {
+        "count": 1,
+        "value": "#a59cd2"
+      },
+      {
+        "count": 1,
+        "value": "#f2eae7"
+      },
+      {
+        "count": 1,
+        "value": "#66441e"
+      },
+      {
+        "count": 1,
+        "value": "#00000008"
+      }
+    ],
+    "css_variables": {
+      "--bg": "#fbf3e9",
+      "--bg-header": "#fcf6ee",
+      "--brand": "#4f46bb",
+      "--brand-ink": "#3f3896",
+      "--brand-soft": "#4f46bb1a",
+      "--brand-soft-hover": "#4f46bb2e",
+      "--check-bg": "#00000008",
+      "--check-border": "#e1dad1",
+      "--col": "768px",
+      "--edge": "64px",
+      "--fg": "#66441e",
+      "--fg-2": "#66441ecc",
+      "--font": "Onest,ui-sans-serif,system-ui,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+      "--inner": "71px",
+      "--input-border": "#c8c2ba",
+      "--line": "#e1dad1",
+      "--link": "#7069c8",
+      "--main-y": "64px",
+      "--on-brand": "#ebe3f7e6"
+    },
+    "font_faces": [
+      {
+        "family": "Onest",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Onest",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "500"
+      },
+      {
+        "family": "Onest",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "600"
+      },
+      {
+        "family": "Onest",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "700"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 11,
+        "value": "12px"
+      },
+      {
+        "count": 7,
+        "value": "16px"
+      },
+      {
+        "count": 1,
+        "value": "25px"
+      },
+      {
+        "count": 1,
+        "value": "30px"
+      },
+      {
+        "count": 1,
+        "value": "14px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 12,
+        "value": "400"
+      },
+      {
+        "count": 5,
+        "value": "700"
+      },
+      {
+        "count": 2,
+        "value": "500"
+      },
+      {
+        "count": 2,
+        "value": "600"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 20,
+        "value": "Onest, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+        "count": 1,
+        "value": "ui-rounded, Nunito, \"Segoe UI\", Onest, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 3,
+        "value": "768px"
+      },
+      {
+        "count": 1,
+        "value": "624px"
+      }
+    ],
+    "radii": [
+      {
+        "count": 1,
+        "value": "0px 999px 999px 0px"
+      },
+      {
+        "count": 1,
+        "value": "100px"
+      }
+    ],
+    "shadows": [
+      {
+        "count": 2,
+        "value": "rgba(0, 0, 0, 0.1) 2px 2px 3px 0px inset"
+      },
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0.1) 1px 1px 2px 0px inset"
+      },
+      {
+        "count": 1,
+        "value": "rgba(0, 0, 0, 0.1) 0px 4px 24px 0px, rgba(0, 0, 0, 0.15) 0px 2px 6px 0px"
+      }
+    ],
+    "spacing": [
+      {
+        "count": 37,
+        "value": "12px"
+      },
+      {
+        "count": 9,
+        "value": "24px"
+      },
+      {
+        "count": 9,
+        "value": "10px"
+      },
+      {
+        "count": 8,
+        "value": "64px"
+      },
+      {
+        "count": 4,
+        "value": "6px"
+      },
+      {
+        "count": 2,
+        "value": "71px"
+      },
+      {
+        "count": 2,
+        "value": "4px"
+      },
+      {
+        "count": 2,
+        "value": "1px"
+      },
+      {
+        "count": 1,
+        "value": "48px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 8,
+        "value": "#7069c8"
+      },
+      {
+        "count": 7,
+        "value": "#66441e"
+      },
+      {
+        "count": 3,
+        "value": "#3f3896"
+      },
+      {
+        "count": 1,
+        "value": "#000000"
+      },
+      {
+        "count": 1,
+        "value": "#66441ecc"
+      },
+      {
+        "count": 1,
+        "value": "#ebe3f7e6"
+      }
+    ]
+  },
+  "forms": [
+    {
+      "action": "",
+      "fields": [
+        {
+          "label": "Email",
+          "name": "email",
+          "placeholder": "",
+          "required": true,
+          "tag": "input",
+          "type": "email"
+        },
+        {
+          "label": "Password",
+          "name": "password",
+          "placeholder": "",
+          "required": true,
+          "tag": "input",
+          "type": "password"
+        },
+        {
+          "label": "Remember me",
+          "name": "remember",
+          "placeholder": "",
+          "required": false,
+          "tag": "input",
+          "type": "checkbox"
+        },
+        {
+          "label": "",
+          "name": "",
+          "placeholder": "",
+          "required": false,
+          "tag": "button",
+          "type": "submit"
+        }
+      ],
+      "method": "get"
+    }
+  ],
+  "headings": [
+    {
+      "level": 1,
+      "text": "Log in or sign up in seconds"
+    }
+  ],
+  "health": {
+    "errors": [],
+    "failed_requests": []
+  },
+  "lang": "en",
+  "layouts": [
+    {
+      "blocks": [
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 768,
+            "x": 329
+          },
+          "h": 102,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 1425,
+          "y": 0
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              71,
+              71
+            ],
+            "w": 768,
+            "x": 329
+          },
+          "h": 812,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "main",
+          "w": 1425,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              71,
+              71
+            ],
+            "w": 768,
+            "x": 329
+          },
+          "h": 812,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            64,
+            0,
+            64
+          ],
+          "per_row": 1,
+          "tag": "section",
+          "w": 1425,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              12,
+              12
+            ],
+            "w": 768,
+            "x": 329
+          },
+          "h": 125,
+          "pad": [
+            0,
+            64,
+            0,
+            64
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 1425,
+          "y": 914
+        }
+      ],
+      "page_h": 1039,
+      "page_w": 1425,
+      "type": {
+        "body": 12,
+        "h1": 30,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 705,
+            "x": 24
+          },
+          "h": 102,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 753,
+          "y": 0
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              47,
+              47
+            ],
+            "w": 705,
+            "x": 24
+          },
+          "h": 732,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "main",
+          "w": 753,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              47,
+              47
+            ],
+            "w": 705,
+            "x": 24
+          },
+          "h": 732,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            24,
+            0,
+            24
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 753,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              12,
+              12
+            ],
+            "w": 705,
+            "x": 24
+          },
+          "h": 125,
+          "pad": [
+            0,
+            24,
+            0,
+            24
+          ],
+          "per_row": 1,
+          "tag": "footer",
+          "w": 753,
+          "y": 834
+        }
+      ],
+      "page_h": 959,
+      "page_w": 753,
+      "type": {
+        "body": 12,
+        "h1": 30,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 768
+    },
+    {
+      "blocks": [
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              0,
+              0
+            ],
+            "w": 342,
+            "x": 24
+          },
+          "h": 102,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 1,
+          "tag": "header",
+          "w": 390,
+          "y": 0
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              24,
+              24
+            ],
+            "w": 342,
+            "x": 24
+          },
+          "h": 788,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "per_row": 2,
+          "tag": "main",
+          "w": 390,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              24,
+              24
+            ],
+            "w": 342,
+            "x": 24
+          },
+          "h": 788,
+          "heading": "Log in or sign up in seconds",
+          "pad": [
+            0,
+            24,
+            0,
+            24
+          ],
+          "per_row": 2,
+          "tag": "section",
+          "w": 390,
+          "y": 102
+        },
+        {
+          "column": {
+            "max_w": 768,
+            "pad": [
+              12,
+              12
+            ],
+            "w": 342,
+            "x": 24
+          },
+          "h": 125,
+          "pad": [
+            0,
+            24,
+            0,
+            24
+          ],
+          "per_row": 3,
+          "tag": "footer",
+          "w": 390,
+          "y": 890
+        }
+      ],
+      "page_h": 1015,
+      "page_w": 390,
+      "type": {
+        "body": 12,
+        "h1": 30,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 390
+    }
+  ],
+  "links": [
+    {
+      "href": "http://127.0.0.1:65522/p",
+      "text": "Planner"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Continue with Google"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Continue with Facebook"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Continue with GitHub"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Forgot password?"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Terms of Use"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Privacy Policy"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Create an account"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Terms of use"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Privacy Policy"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Cookie settings"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "text": "Studio"
+    }
+  ],
+  "meta": {
+    "description": "Log in to your account with email or a social login.",
+    "icons": [
+      "http://127.0.0.1:65522/favicon.svg"
+    ],
+    "og_image": "",
+    "og_title": "",
+    "theme_color": ""
+  },
+  "outline": [
+    {
+      "box": {
+        "h": 102,
+        "w": 1425,
+        "x": 0,
+        "y": 0
+      },
+      "color": "#000000",
+      "depth": 2,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "header"
+    },
+    {
+      "box": {
+        "h": 53,
+        "w": 153,
+        "x": 636,
+        "y": 24
+      },
+      "class": "brand",
+      "color": "#000000",
+      "depth": 5,
+      "font": "16px 400",
+      "href": "http://127.0.0.1:65522/p",
+      "tag": "a",
+      "text": "Planner"
+    },
+    {
+      "box": {
+        "h": 53,
+        "w": 53,
+        "x": 636,
+        "y": 24
+      },
+      "color": "#000000",
+      "depth": 6,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 812,
+        "w": 1425,
+        "x": 0,
+        "y": 102
+      },
+      "color": "#000000",
+      "depth": 2,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "main"
+    },
+    {
+      "box": {
+        "h": 812,
+        "w": 1425,
+        "x": 0,
+        "y": 102
+      },
+      "class": "edge",
+      "color": "#000000",
+      "depth": 3,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "tag": "section"
+    },
+    {
+      "box": {
+        "h": 38,
+        "w": 624,
+        "x": 401,
+        "y": 166
+      },
+      "color": "#66441e",
+      "depth": 6,
+      "font": "30px 600",
+      "tag": "h1",
+      "text": "Log in or sign up in seconds"
+    },
+    {
+      "background": "#4f46bb1a",
+      "box": {
+        "h": 48,
+        "w": 624,
+        "x": 401,
+        "y": 252
+      },
+      "class": "btn btn-soft",
+      "color": "#3f3896",
+      "depth": 7,
+      "font": "16px 700",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Continue with Google"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 620,
+        "y": 266
+      },
+      "color": "#3f3896",
+      "depth": 8,
+      "font": "16px 700",
+      "tag": "svg"
+    },
+    {
+      "background": "#4f46bb1a",
+      "box": {
+        "h": 48,
+        "w": 624,
+        "x": 401,
+        "y": 312
+      },
+      "class": "btn btn-soft",
+      "color": "#3f3896",
+      "depth": 7,
+      "font": "16px 700",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Continue with Facebook"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 610,
+        "y": 326
+      },
+      "color": "#3f3896",
+      "depth": 8,
+      "font": "16px 700",
+      "tag": "svg"
+    },
+    {
+      "background": "#4f46bb1a",
+      "box": {
+        "h": 48,
+        "w": 624,
+        "x": 401,
+        "y": 372
+      },
+      "class": "btn btn-soft",
+      "color": "#3f3896",
+      "depth": 7,
+      "font": "16px 700",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Continue with GitHub"
+    },
+    {
+      "box": {
+        "h": 20,
+        "w": 20,
+        "x": 620,
+        "y": 386
+      },
+      "color": "#3f3896",
+      "depth": 8,
+      "font": "16px 700",
+      "tag": "svg"
+    },
+    {
+      "box": {
+        "h": 330,
+        "w": 624,
+        "x": 401,
+        "y": 472
+      },
+      "color": "#000000",
+      "depth": 6,
+      "display": "flex",
+      "flex": "column",
+      "font": "16px 400",
+      "id": "login",
+      "tag": "form"
+    },
+    {
+      "box": {
+        "h": 50,
+        "w": 624,
+        "x": 401,
+        "y": 494
+      },
+      "color": "#66441e",
+      "depth": 8,
+      "font": "16px 400",
+      "id": "email",
+      "name": "email",
+      "placeholder": "",
+      "tag": "input",
+      "type": "email"
+    },
+    {
+      "box": {
+        "h": 50,
+        "w": 624,
+        "x": 401,
+        "y": 590
+      },
+      "color": "#66441e",
+      "depth": 8,
+      "font": "16px 400",
+      "id": "password",
+      "name": "password",
+      "placeholder": "",
+      "tag": "input",
+      "type": "password"
+    },
+    {
+      "background": "#00000008",
+      "box": {
+        "h": 16,
+        "w": 16,
+        "x": 401,
+        "y": 668
+      },
+      "color": "#000000",
+      "depth": 9,
+      "font": "13.3333px 400",
+      "id": "remember_me",
+      "name": "remember",
+      "placeholder": "",
+      "tag": "input",
+      "type": "checkbox"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 136,
+        "x": 889,
+        "y": 664
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 8,
+      "font": "16px 400",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "id": "forgot",
+      "tag": "a",
+      "text": "Forgot password?"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 624,
+        "x": 401,
+        "y": 712
+      },
+      "class": "terms",
+      "color": "#66441ecc",
+      "depth": 7,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "By continuing, you agree to our Terms of Use and Privacy Policy"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 73,
+        "x": 580,
+        "y": 713
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 8,
+      "font": "12px 400",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Terms of Use"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 78,
+        "x": 681,
+        "y": 713
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 8,
+      "font": "12px 400",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Privacy Policy"
+    },
+    {
+      "background": "#4f46bb",
+      "box": {
+        "h": 48,
+        "w": 624,
+        "x": 401,
+        "y": 754
+      },
+      "class": "btn btn-solid",
+      "color": "#ebe3f7e6",
+      "depth": 7,
+      "font": "16px 700",
+      "tag": "button",
+      "text": "Log In"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 624,
+        "x": 401,
+        "y": 826
+      },
+      "class": "create",
+      "color": "#66441e",
+      "depth": 6,
+      "font": "16px 400",
+      "tag": "p",
+      "text": "Create an account"
+    },
+    {
+      "box": {
+        "h": 21,
+        "w": 141,
+        "x": 642,
+        "y": 827
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 7,
+      "font": "16px 700",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Create an account"
+    },
+    {
+      "box": {
+        "h": 125,
+        "w": 1425,
+        "x": 0,
+        "y": 914
+      },
+      "class": "edge",
+      "color": "#000000",
+      "depth": 2,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "footer"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 742,
+        "x": 342,
+        "y": 939
+      },
+      "color": "#66441e",
+      "depth": 4,
+      "display": "flex",
+      "flex": "row",
+      "font": "12px 400",
+      "tag": "ul"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 71,
+        "x": 570,
+        "y": 940
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 6,
+      "font": "12px 400",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Terms of use"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 78,
+        "x": 665,
+        "y": 940
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 6,
+      "font": "12px 400",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Privacy Policy"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 87,
+        "x": 768,
+        "y": 940
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 6,
+      "font": "12px 400",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Cookie settings"
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 742,
+        "x": 342,
+        "y": 969
+      },
+      "color": "#66441e",
+      "depth": 4,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "© 2026 Planner. All rights reserved."
+    },
+    {
+      "box": {
+        "h": 18,
+        "w": 742,
+        "x": 342,
+        "y": 997
+      },
+      "color": "#66441e",
+      "depth": 4,
+      "font": "12px 400",
+      "tag": "p",
+      "text": "Built and backed by Studio"
+    },
+    {
+      "box": {
+        "h": 16,
+        "w": 37,
+        "x": 751,
+        "y": 998
+      },
+      "class": "link",
+      "color": "#7069c8",
+      "depth": 5,
+      "font": "12px 400",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect#",
+      "tag": "a",
+      "text": "Studio"
+    },
+    {
+      "background": "#4f46bb",
+      "box": {
+        "h": 64,
+        "w": 64,
+        "x": 1341,
+        "y": 816
+      },
+      "class": "bubble",
+      "color": "#000000",
+      "depth": 2,
+      "font": "13.3333px 400",
+      "tag": "button"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 24,
+        "x": 1361,
+        "y": 836
+      },
+      "color": "#000000",
+      "depth": 3,
+      "font": "13.3333px 400",
+      "tag": "svg"
+    }
+  ],
+  "page": {
+    "h": 1039,
+    "w": 1425
+  },
+  "text": "Planner Log in or sign up in seconds Continue with Google Continue with Facebook Continue with GitHub Or, sign in with email. Email Password Remember me Forgot password? By continuing, you agree to our Terms of Use and Privacy Policy Log In Create an account Terms of use Privacy Policy Cookie settings © 2026 Planner. All rights reserved. Built and backed by Studio",
+  "title": "Log In to Your Account",
+  "unreadable_stylesheets": 0,
+  "url": "http://127.0.0.1:65522/p/auth/sso/redirect",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

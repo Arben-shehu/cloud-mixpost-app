@@ -1,0 +1,608 @@
+{
+  "id": "ev_42c18921e671548998b683d6909c70a32ed0d0d2bfda6c1ff37aee7745156d09",
+  "subject": {
+    "kind": "ui",
+    "name": "pid 20392"
+  },
+  "operation": "runtime_ui_read",
+  "params": {
+    "max_nodes": 600,
+    "pid": 20392,
+    "screenshot": false,
+    "window_id": null
+  },
+  "result": {
+    "nodes": [
+      {
+        "class": "Chrome_WidgetWin_1",
+        "depth": 0,
+        "frame": {
+          "h": 2292,
+          "w": 3876,
+          "x": -18,
+          "y": -18
+        },
+        "role": "Window",
+        "title": "Posts - Mixpost - Personal - Microsoft​ Edge"
+      },
+      {
+        "class": "Intermediate D3D Window",
+        "depth": 1,
+        "enabled": false,
+        "frame": {
+          "h": 2256,
+          "w": 3840,
+          "x": 0,
+          "y": 0
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "BrowserRootView",
+        "depth": 1,
+        "frame": {
+          "h": 2256,
+          "w": 3840,
+          "x": 0,
+          "y": 0
+        },
+        "role": "Pane",
+        "title": "Posts - Mixpost - Microsoft Edge - Personal"
+      },
+      {
+        "class": "NonClientView",
+        "depth": 2,
+        "frame": {
+          "h": 2256,
+          "w": 3840,
+          "x": 0,
+          "y": 0
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "EdgeBrowserFrameViewWin",
+        "depth": 3,
+        "frame": {
+          "h": 2256,
+          "w": 3840,
+          "x": 0,
+          "y": 0
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "BrowserCaptionButtonContainer",
+        "depth": 4,
+        "frame": {
+          "h": 120,
+          "w": 414,
+          "x": 3426,
+          "y": 0
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "EdgeWindowsCaptionButton",
+        "depth": 5,
+        "frame": {
+          "h": 120,
+          "w": 138,
+          "x": 3426,
+          "y": 0
+        },
+        "identifier": "view_2",
+        "role": "Button",
+        "title": "Minimize"
+      },
+      {
+        "class": "EdgeWindowsCaptionButton",
+        "depth": 5,
+        "frame": {
+          "h": 120,
+          "w": 138,
+          "x": 3564,
+          "y": 0
+        },
+        "identifier": "view_4",
+        "role": "Button",
+        "title": "Restore"
+      },
+      {
+        "class": "EdgeWindowsCaptionButton",
+        "depth": 5,
+        "frame": {
+          "h": 120,
+          "w": 138,
+          "x": 3702,
+          "y": 0
+        },
+        "identifier": "view_7",
+        "role": "Button",
+        "title": "Close"
+      },
+      {
+        "class": "BrowserView",
+        "depth": 4,
+        "frame": {
+          "h": 2256,
+          "w": 3840,
+          "x": 0,
+          "y": 0
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "TopContainerView",
+        "depth": 5,
+        "frame": {
+          "h": 240,
+          "w": 3840,
+          "x": 0,
+          "y": 0
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "EdgeToolbarView",
+        "depth": 6,
+        "frame": {
+          "h": 120,
+          "w": 3840,
+          "x": 0,
+          "y": 120
+        },
+        "identifier": "view_1000",
+        "role": "ToolBar",
+        "title": "App bar"
+      },
+      {
+        "class": "BackForwardButton",
+        "depth": 7,
+        "frame": {
+          "h": 96,
+          "w": 108,
+          "x": 0,
+          "y": 132
+        },
+        "identifier": "view_1001",
+        "role": "Button",
+        "title": "Back"
+      },
+      {
+        "class": "ReloadButton",
+        "depth": 7,
+        "frame": {
+          "h": 96,
+          "w": 96,
+          "x": 120,
+          "y": 132
+        },
+        "identifier": "view_1003",
+        "role": "Button",
+        "title": "Refresh"
+      },
+      {
+        "class": "LocationBarView",
+        "depth": 7,
+        "frame": {
+          "h": 96,
+          "w": 2928,
+          "x": 228,
+          "y": 132
+        },
+        "role": "Group"
+      },
+      {
+        "class": "LocationIconView",
+        "depth": 8,
+        "frame": {
+          "h": 72,
+          "w": 72,
+          "x": 240,
+          "y": 144
+        },
+        "identifier": "view_1015",
+        "role": "Button",
+        "title": "View site information"
+      },
+      {
+        "class": "OmniboxViewViews",
+        "depth": 8,
+        "frame": {
+          "h": 72,
+          "w": 2580,
+          "x": 312,
+          "y": 144
+        },
+        "identifier": "view_1017",
+        "role": "Edit",
+        "title": "Address and search bar",
+        "value": "https://cloud.mixpost.app/p/0f18d643-6a55-40af-8f07-4efeab8b4470/posts"
+      },
+      {
+        "class": "PageActionContainerView",
+        "depth": 8,
+        "role": "Pane"
+      },
+      {
+        "class": "EdgePageActionIconContainerView",
+        "depth": 8,
+        "frame": {
+          "h": 72,
+          "w": 240,
+          "x": 2904,
+          "y": 144
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "EdgePwaInstallView",
+        "depth": 9,
+        "frame": {
+          "h": 72,
+          "w": 72,
+          "x": 2904,
+          "y": 144
+        },
+        "role": "Button",
+        "title": "App available. Install Mixpost"
+      },
+      {
+        "class": "AXVirtualView",
+        "depth": 10,
+        "role": "Text",
+        "title": "Install Mixpost app"
+      },
+      {
+        "class": "EdgePageActionIconView",
+        "depth": 9,
+        "frame": {
+          "h": 72,
+          "w": 72,
+          "x": 2988,
+          "y": 144
+        },
+        "role": "Button",
+        "title": "Enter Reading mode (F9)"
+      },
+      {
+        "class": "StarView",
+        "depth": 9,
+        "frame": {
+          "h": 72,
+          "w": 72,
+          "x": 3072,
+          "y": 144
+        },
+        "identifier": "view_1006",
+        "role": "Button",
+        "title": "Add this page to favorites (Ctrl+D)"
+      },
+      {
+        "class": "EdgeExtensionsToolbarContainer",
+        "depth": 7,
+        "frame": {
+          "h": 120,
+          "w": 111,
+          "x": 3168,
+          "y": 120
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "EdgeExtensionsHubButton",
+        "depth": 8,
+        "frame": {
+          "h": 96,
+          "w": 96,
+          "x": 3168,
+          "y": 132
+        },
+        "identifier": "view_1010",
+        "role": "Button",
+        "title": "Extensions"
+      },
+      {
+        "class": "Separator",
+        "depth": 8,
+        "frame": {
+          "h": 48,
+          "w": 3,
+          "x": 3276,
+          "y": 156
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "ToolbarHubIconContainerView",
+        "depth": 7,
+        "frame": {
+          "h": 120,
+          "w": 96,
+          "x": 3291,
+          "y": 120
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "HubToggleToolbarButton",
+        "depth": 8,
+        "frame": {
+          "h": 96,
+          "w": 96,
+          "x": 3291,
+          "y": 132
+        },
+        "identifier": "view_1007",
+        "role": "Button",
+        "title": "Favorites"
+      },
+      {
+        "class": "EdgeAvatarToolbarButton",
+        "depth": 7,
+        "frame": {
+          "h": 96,
+          "w": 96,
+          "x": 3399,
+          "y": 132
+        },
+        "identifier": "view_1009",
+        "role": "Button",
+        "title": "Personal Profile"
+      },
+      {
+        "class": "BrowserAppMenuButton",
+        "depth": 7,
+        "frame": {
+          "h": 96,
+          "w": 108,
+          "x": 3507,
+          "y": 132
+        },
+        "identifier": "view_1011",
+        "role": "Button",
+        "title": "Settings and more (Alt+F)"
+      },
+      {
+        "class": "EdgeCopilotToolbarLabelButton",
+        "depth": 7,
+        "frame": {
+          "h": 96,
+          "w": 213,
+          "x": 3615,
+          "y": 132
+        },
+        "identifier": "view_1079",
+        "role": "Button",
+        "title": "Chat"
+      },
+      {
+        "class": "SidebarContentsSplitView",
+        "depth": 5,
+        "frame": {
+          "h": 2016,
+          "w": 3840,
+          "x": 0,
+          "y": 240
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "SidebarContentsSplitView",
+        "depth": 6,
+        "frame": {
+          "h": 2016,
+          "w": 3840,
+          "x": 0,
+          "y": 240
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "SidebarContentsSplitView",
+        "depth": 7,
+        "frame": {
+          "h": 2016,
+          "w": 3840,
+          "x": 0,
+          "y": 240
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "MultiContentsView",
+        "depth": 8,
+        "frame": {
+          "h": 2016,
+          "w": 3840,
+          "x": 0,
+          "y": 240
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "View",
+        "depth": 9,
+        "frame": {
+          "h": 2016,
+          "w": 3840,
+          "x": 0,
+          "y": 240
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "View",
+        "depth": 10,
+        "role": "Pane"
+      },
+      {
+        "class": "Textfield",
+        "depth": 8,
+        "role": "Edit"
+      },
+      {
+        "class": "EdgeTabStripRegionView",
+        "depth": 5,
+        "frame": {
+          "h": 123,
+          "w": 3420,
+          "x": 6,
+          "y": 0
+        },
+        "role": "Tab",
+        "title": "Tab bar"
+      },
+      {
+        "class": "EdgeTabActionsMenuButton",
+        "depth": 6,
+        "frame": {
+          "h": 108,
+          "w": 96,
+          "x": 12,
+          "y": 0
+        },
+        "identifier": "view_1052",
+        "role": "Button",
+        "title": "Search tabs"
+      },
+      {
+        "class": "EdgeTabStrip",
+        "depth": 6,
+        "frame": {
+          "h": 123,
+          "w": 768,
+          "x": 96,
+          "y": 0
+        },
+        "identifier": "view_25",
+        "role": "Pane"
+      },
+      {
+        "class": "EdgeTabContainerImpl",
+        "depth": 7,
+        "frame": {
+          "h": 123,
+          "w": 768,
+          "x": 96,
+          "y": 0
+        },
+        "role": "Tab"
+      },
+      {
+        "class": "EdgeTab",
+        "depth": 8,
+        "frame": {
+          "h": 123,
+          "w": 768,
+          "x": 96,
+          "y": 0
+        },
+        "identifier": "view_24",
+        "role": "TabItem",
+        "title": "Posts - Mixpost - Memory usage - 57.7 MB"
+      },
+      {
+        "class": "EdgeTabCloseButton",
+        "depth": 9,
+        "frame": {
+          "h": 48,
+          "w": 48,
+          "x": 768,
+          "y": 36
+        },
+        "identifier": "view_27",
+        "role": "Button",
+        "title": "Close tab"
+      },
+      {
+        "class": "ScrollView",
+        "depth": 8,
+        "role": "Pane"
+      },
+      {
+        "class": "ScrollView::Viewport",
+        "depth": 9,
+        "role": "Pane"
+      },
+      {
+        "class": "View",
+        "depth": 10,
+        "role": "Pane"
+      },
+      {
+        "class": "ScrollView::Viewport",
+        "depth": 9,
+        "role": "Pane"
+      },
+      {
+        "class": "TabStrip::EdgeTabDragContextImpl",
+        "depth": 7,
+        "frame": {
+          "h": 123,
+          "w": 768,
+          "x": 96,
+          "y": 0
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "EdgeNewTabButton",
+        "depth": 6,
+        "frame": {
+          "h": 123,
+          "w": 96,
+          "x": 852,
+          "y": 0
+        },
+        "identifier": "view_28",
+        "role": "Button",
+        "title": "New Tab"
+      },
+      {
+        "class": "FrameGrabHandle",
+        "depth": 6,
+        "frame": {
+          "h": 123,
+          "w": 2478,
+          "x": 948,
+          "y": 0
+        },
+        "role": "Pane"
+      },
+      {
+        "class": "TopContainerOverlayView",
+        "depth": 3,
+        "frame": {
+          "h": 2256,
+          "w": 3840,
+          "x": 0,
+          "y": 0
+        },
+        "role": "Pane"
+      }
+    ],
+    "truncated": false,
+    "windows": 1
+  },
+  "summary": "Read 52 UI element(s) from pid 20392.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": false,
+    "engine": "ui-automation",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "control_view",
+      "message": "UI Automation's control view: plain layout containers are left out, and an app that draws its own controls (many games) shows one pane."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [],
+  "links": []
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ev_0897623b7db979f4f0f47e7d456f388bb8a9a78a1947c6498808486bf23231de",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:61473/"
+  },
+  "operation": "web_site_open",
+  "params": {
+    "height": 900,
+    "url": "http://127.0.0.1:61473/",
+    "width": 1440
+  },
+  "result": {
+    "browser": "Chrome/158.0.8127.108",
+    "facts": {
+      "elements": 17,
+      "forms": 1,
+      "height": 900,
+      "images": 0,
+      "lang": "en-GB",
+      "links": 2,
+      "ready": "complete",
+      "title": "Sign In - Planner",
+      "url": "http://127.0.0.1:61473/",
+      "width": 1440
+    },
+    "health": {
+      "errors": [],
+      "failed_requests": [
+        {
+          "status": 404,
+          "type": "Other",
+          "url": "http://127.0.0.1:61473/favicon.ico"
+        }
+      ]
+    },
+    "title": "Sign In - Planner",
+    "url": "http://127.0.0.1:61473/"
+  },
+  "summary": "Opened http://127.0.0.1:61473/: \"Sign In - Planner\". While loading: 0 error(s), 1 failed request(s).",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": false,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "private_profile",
+      "message": "A fresh private browser: pages behind a login show their signed-out state."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:61473/"
+    }
+  ],
+  "links": []
+}

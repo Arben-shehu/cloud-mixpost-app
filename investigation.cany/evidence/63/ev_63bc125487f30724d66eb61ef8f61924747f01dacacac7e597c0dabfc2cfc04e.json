@@ -1,0 +1,95 @@
+{
+  "id": "ev_63bc125487f30724d66eb61ef8f61924747f01dacacac7e597c0dabfc2cfc04e",
+  "subject": {
+    "kind": "website",
+    "name": "about:blank"
+  },
+  "operation": "core_evidence_browse",
+  "params": {
+    "show": {
+      "fields": [
+        "step_id",
+        "status",
+        "url",
+        "error",
+        "screenshot.path",
+        "artifacts"
+      ],
+      "kind": "rows",
+      "limit": 10,
+      "list": "steps"
+    },
+    "source": {
+      "evidence_id": "ev_e33322c7c6a4e6759d0d0360c319d30876ec38fe8833cce446f1d010244119d3",
+      "kind": "saved"
+    }
+  },
+  "result": {
+    "coverage": {
+      "at_end": true,
+      "examined": 6,
+      "next_offset": null,
+      "status": "page",
+      "total": 6
+    },
+    "from_evidence": "ev_e33322c7c6a4e6759d0d0360c319d30876ec38fe8833cce446f1d010244119d3",
+    "from_tool": "web_walkthrough_record",
+    "shown": {
+      "items": [
+        {
+          "status": "ok",
+          "step_id": "calendar",
+          "url": "http://«redacted»27.0.0.«redacted»:56606/p/login"
+        },
+        {
+          "status": "ok",
+          "step_id": "posts",
+          "url": "http://«redacted»27.0.0.«redacted»:56606/p/login"
+        },
+        {
+          "status": "ok",
+          "step_id": "queue",
+          "url": "http://«redacted»27.0.0.«redacted»:56606/p/login"
+        },
+        {
+          "status": "ok",
+          "step_id": "media",
+          "url": "http://«redacted»27.0.0.«redacted»:56606/p/login"
+        },
+        {
+          "status": "ok",
+          "step_id": "brand",
+          "url": "http://«redacted»27.0.0.«redacted»:56606/p/login"
+        },
+        {
+          "error": "no element matches \"[data-open-menu]\"",
+          "status": "error",
+          "step_id": "menu",
+          "url": "http://«redacted»27.0.0.«redacted»:56606/p/login"
+        }
+      ],
+      "list": "steps",
+      "offset": 0,
+      "total": 6
+    }
+  },
+  "summary": "Part of web_walkthrough_record evidence (page).",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 6,
+    "total": 6
+  },
+  "locations": [],
+  "links": [
+    "ev_e33322c7c6a4e6759d0d0360c319d30876ec38fe8833cce446f1d010244119d3"
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "id": "ev_d95607d8074efb9f5d87d53e58873da1f899a7c4d2693a92f7e2ca5ac5a1b103",
+  "subject": {
+    "kind": "website",
+    "name": "https://cloud.mixpost.app/p/login"
+  },
+  "operation": "web_page_watch",
+  "params": {
+    "endpoint": "http://127.0.0.1:60159",
+    "sensitive_value_declarations": 0
+  },
+  "result": {
+    "accessibility": null,
+    "console": {
+      "count": 0,
+      "entries": [],
+      "has_text": false
+    },
+    "dom": {
+      "attribute_names": [
+        "aria-level",
+        "aria-live",
+        "as",
+        "charset",
+        "class",
+        "content",
+        "crossorigin",
+        "d",
+        "data-appearance",
+        "data-appearance-preference",
+        "data-inertia",
+        "data-page",
+        "data-v-app",
+        "defer",
+        "dir",
+        "fill",
+        "height",
+        "href",
+        "id",
+        "lang",
+        "name",
+        "rel",
+        "role",
+        "rx",
+        "scroll-region",
+        "src",
+        "style",
+        "type",
+        "viewbox",
+        "width",
+        "x",
+        "xmlns",
+        "y"
+      ],
+      "elements_by_name": {
+        "a": 2,
+        "body": 1,
+        "div": 22,
+        "form": 1,
+        "head": 1,
+        "html": 1,
+        "link": 40,
+        "meta": 7,
+        "path": 1,
+        "rect": 3,
+        "script": 10,
+        "span": 1,
+        "style": 3,
+        "svg": 1,
+        "title": 1
+      },
+      "text_nodes": 12,
+      "total_nodes": 120,
+      "truncated": false
+    },
+    "dropped_events": 0,
+    "frame_origins": [
+      "https://cloud.mixpost.app"
+    ],
+    "network": {
+      "request_count": 0,
+      "requests": []
+    },
+    "origin": "https://cloud.mixpost.app/p/login",
+    "resources": [
+      {
+        "mime_type": "application/javascript",
+        "type": "Script",
+        "url": "https://cloud.mixpost.app/js/support.js?v=1796387597"
+      },
+      {
+        "mime_type": "font/woff2",
+        "type": "Font",
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Inter-Regular-COLGFB3M.woff2"
+      },
+      {
+        "mime_type": "application/javascript",
+        "type": "Script",
+        "url": "https://cloud.mixpost.app/js/tracking.js?v=1796387597"
+      },
+      {
+        "mime_type": "font/woff2",
+        "type": "Font",
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Inter-Medium-CDhBSFyE.woff2"
+      }
+    ],
+    "scripts": [
+      {
+        "length": 1288,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/p/login"
+      },
+      {
+        "length": 1110,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/registry-BcpynaaP.js"
+      },
+      {
+        "length": 65,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/WorkspaceUserRole-CzIg-R6V.js"
+      },
+      {
+        "length": 460,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Check-Cy7LjMcu.js"
+      },
+      {
+        "length": 2523,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Internationalization-N7G_TD6J.js"
+      },
+      {
+        "length": 1001,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Input-Bt0Cv99f.js"
+      },
+      {
+        "length": 282,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/useAuth-PM2jLGCI.js"
+      },
+      {
+        "length": 650,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Label-BsDX4V9d.js"
+      },
+      {
+        "length": 532,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/MagnifyingGlassMini-jmSjq_1q.js"
+      },
+      {
+        "length": 1460,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Panel-DVM4Hoy1.js"
+      },
+      {
+        "length": 1500,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Alert-BEbj1y3D.js"
+      },
+      {
+        "length": 2290,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/useNotifications-RbbvAUII.js"
+      },
+      {
+        "length": 968,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Checkbox-D-QJZWc7.js"
+      },
+      {
+        "length": 3953,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Login-BBLqrw1Q.js"
+      },
+      {
+        "length": 545,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/InformationCircle-BCVLozLX.js"
+      },
+      {
+        "length": 459,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Flex-CbhDfgtP.js"
+      },
+      {
+        "length": 901,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/rolldown-runtime-B0Z9INg1.js"
+      },
+      {
+        "length": 370,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/emitter-B2PNRAQn.js"
+      },
+      {
+        "length": 1211,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/preload-helper-vtdUPXYd.js"
+      },
+      {
+        "length": 3906,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/DialogModal-DV9qJ0om.js"
+      },
+      {
+        "length": 531,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/XMarkMini-K7sdDbss.js"
+      },
+      {
+        "length": 1212,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/TertiaryButton-tBG0ES3N.js"
+      },
+      {
+        "length": 499,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/MixpostOutlet-7LhrhRQi.js"
+      },
+      {
+        "length": 5217,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Notifications-BtF_xSPr.js"
+      },
+      {
+        "length": 615,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/Exclamation-BDdAVRgR.js"
+      },
+      {
+        "length": 1378,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/ConfirmationModal-RyH9xSyC.js"
+      },
+      {
+        "length": 1045,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/DangerButton-P_Oos8hE.js"
+      },
+      {
+        "length": 1239,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/PureButton-BSxF7juj.js"
+      },
+      {
+        "length": 45290,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/overrideVDropdown-CoItBFnx.js"
+      },
+      {
+        "length": 12486,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost-enterprise/mixpost-extensions-DsWobTuc.js?id=1796387652"
+      },
+      {
+        "length": 110674,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/en-GB-B78sMxhS.js"
+      },
+      {
+        "length": 56295,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/vue-i18n-euu0RfjE.js"
+      },
+      {
+        "length": 174608,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/app-lubxmHSt.js"
+      },
+      {
+        "length": 151076,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/PrimaryButton-Dofzv1VJ.js"
+      },
+      {
+        "length": 123154,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost/assets/_plugin-vue_export-helper-KR41AMv6.js"
+      },
+      {
+        "length": 5859,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/js/tracking.js?v=1796387597"
+      },
+      {
+        "length": 18344,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/js/support.js?v=1796387597"
+      },
+      {
+        "length": 37584,
+        "source_map_url": null,
+        "url": "https://cloud.mixpost.app/vendor/mixpost-enterprise/chunks/en-GB-xTRi1mYC.js"
+      }
+    ],
+    "scripts_truncated": false,
+    "secret_redactions": 0,
+    "storage_keys": null,
+    "watch_ms": 10000,
+    "websockets": {
+      "connections": [],
+      "frames": []
+    }
+  },
+  "summary": "Watched https://cloud.mixpost.app/p/login for 10000ms: 0 request outline(s), 0 console entr(y/ies).",
+  "confidence": "observed",
+  "authority": "earlier-record",
+  "environment": {
+    "clean_room": false,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "passive_snapshot",
+      "message": "A passive observation of one moment in a live page; it shows what happened during the window, not everything the page can do."
+    },
+    {
+      "code": "values_not_kept",
+      "message": "Cookies, authorization headers and storage values are never kept; JSON bodies are reduced to outlines and declared secrets are redacted."
+    }
+  ],
+  "coverage": {
+    "status": "partial"
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://cloud.mixpost.app/p/login"
+    }
+  ],
+  "links": []
+}

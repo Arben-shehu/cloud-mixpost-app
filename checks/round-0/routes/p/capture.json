@@ -1,0 +1,312 @@
+{
+  "a11y": {
+    "images_without_alt": 0,
+    "landmarks": {},
+    "lang": "en-GB",
+    "unnamed_controls": 0,
+    "unnamed_examples": []
+  },
+  "assets": {
+    "background_images": [],
+    "fonts": [
+      "http://127.0.0.1:65522/fonts/inter-500.woff2"
+    ],
+    "images": [],
+    "inline_scripts": 1,
+    "requests": [
+      {
+        "bytes": 24572,
+        "type": "css",
+        "url": "http://127.0.0.1:65522/fonts/inter-500.woff2"
+      }
+    ],
+    "scripts": [],
+    "stylesheets": []
+  },
+  "breakpoints": [],
+  "design": {
+    "backgrounds": [
+      {
+        "count": 1,
+        "value": "#f9f9f9"
+      },
+      {
+        "count": 1,
+        "value": "#ffffff"
+      },
+      {
+        "count": 1,
+        "value": "#3f3896"
+      }
+    ],
+    "css_variables": {
+      "--border": "#e5e5e5",
+      "--card": "#ffffff",
+      "--font": "Inter,ui-sans-serif,system-ui,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+      "--on-primary": "#ffffff",
+      "--page": "#f9f9f9",
+      "--primary": "#3f3896",
+      "--primary-active": "#332d7a",
+      "--primary-hover": "#4f46bb",
+      "--text": "#000000e6",
+      "--wordmark": "#4b5563"
+    },
+    "font_faces": [
+      {
+        "family": "Inter",
+        "status": "unloaded",
+        "style": "normal",
+        "weight": "400"
+      },
+      {
+        "family": "Inter",
+        "status": "loaded",
+        "style": "normal",
+        "weight": "500"
+      }
+    ],
+    "font_sizes": [
+      {
+        "count": 1,
+        "value": "22px"
+      },
+      {
+        "count": 1,
+        "value": "16px"
+      },
+      {
+        "count": 1,
+        "value": "14px"
+      }
+    ],
+    "font_weights": [
+      {
+        "count": 2,
+        "value": "500"
+      },
+      {
+        "count": 1,
+        "value": "600"
+      }
+    ],
+    "fonts": [
+      {
+        "count": 2,
+        "value": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      {
+        "count": 1,
+        "value": "ui-rounded, Nunito, \"Segoe UI\", Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      }
+    ],
+    "max_widths": [
+      {
+        "count": 1,
+        "value": "512px"
+      }
+    ],
+    "radii": [],
+    "shadows": [],
+    "spacing": [
+      {
+        "count": 7,
+        "value": "24px"
+      },
+      {
+        "count": 2,
+        "value": "48px"
+      },
+      {
+        "count": 2,
+        "value": "10px"
+      },
+      {
+        "count": 2,
+        "value": "8px"
+      },
+      {
+        "count": 2,
+        "value": "16px"
+      },
+      {
+        "count": 1,
+        "value": "12px"
+      }
+    ],
+    "text_colors": [
+      {
+        "count": 1,
+        "value": "#4b5563"
+      },
+      {
+        "count": 1,
+        "value": "#000000e6"
+      },
+      {
+        "count": 1,
+        "value": "#ffffff"
+      }
+    ]
+  },
+  "forms": [
+    {
+      "action": "/p/auth/sso/redirect",
+      "fields": [],
+      "method": "get"
+    }
+  ],
+  "headings": [
+    {
+      "level": 1,
+      "text": "Log in to your account"
+    }
+  ],
+  "health": {
+    "errors": [],
+    "failed_requests": []
+  },
+  "lang": "en-GB",
+  "layouts": [
+    {
+      "blocks": [],
+      "page_h": 900,
+      "page_w": 1440,
+      "type": {
+        "body": 0,
+        "h1": 16,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 1440
+    },
+    {
+      "blocks": [],
+      "page_h": 900,
+      "page_w": 768,
+      "type": {
+        "body": 0,
+        "h1": 16,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 768
+    },
+    {
+      "blocks": [],
+      "page_h": 900,
+      "page_w": 390,
+      "type": {
+        "body": 0,
+        "h1": 16,
+        "h2": 0,
+        "h3": 0
+      },
+      "width": 390
+    }
+  ],
+  "links": [
+    {
+      "href": "http://127.0.0.1:65522/p",
+      "text": "Planner"
+    },
+    {
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect",
+      "text": "Sign in with your Planner account"
+    }
+  ],
+  "meta": {
+    "description": "",
+    "icons": [
+      "http://127.0.0.1:65522/favicon.svg"
+    ],
+    "og_image": "",
+    "og_title": "",
+    "theme_color": ""
+  },
+  "outline": [
+    {
+      "box": {
+        "h": 48,
+        "w": 132,
+        "x": 654,
+        "y": 24
+      },
+      "class": "brand",
+      "color": "#4b5563",
+      "depth": 3,
+      "font": "16px 400",
+      "href": "http://127.0.0.1:65522/p",
+      "tag": "a",
+      "text": "Planner"
+    },
+    {
+      "box": {
+        "h": 48,
+        "w": 48,
+        "x": 654,
+        "y": 24
+      },
+      "color": "#4b5563",
+      "depth": 4,
+      "font": "16px 400",
+      "tag": "svg"
+    },
+    {
+      "background": "#ffffff",
+      "box": {
+        "h": 122,
+        "w": 512,
+        "x": 464,
+        "y": 120
+      },
+      "class": "card",
+      "color": "#000000e6",
+      "depth": 3,
+      "display": "block",
+      "font": "16px 400",
+      "tag": "form"
+    },
+    {
+      "box": {
+        "h": 24,
+        "w": 462,
+        "x": 489,
+        "y": 145
+      },
+      "color": "#000000e6",
+      "depth": 4,
+      "font": "16px 500",
+      "role": "heading",
+      "tag": "h1",
+      "text": "Log in to your account"
+    },
+    {
+      "background": "#3f3896",
+      "box": {
+        "h": 36,
+        "w": 462,
+        "x": 489,
+        "y": 181
+      },
+      "class": "btn",
+      "color": "#ffffff",
+      "depth": 4,
+      "font": "14px 500",
+      "href": "http://127.0.0.1:65522/p/auth/sso/redirect",
+      "tag": "a",
+      "text": "Sign in with your Planner account"
+    }
+  ],
+  "page": {
+    "h": 900,
+    "w": 1440
+  },
+  "text": "Planner Log in to your account Sign in with your Planner account",
+  "title": "Sign In - Planner",
+  "unreadable_stylesheets": 0,
+  "url": "http://127.0.0.1:65522/p",
+  "viewport": {
+    "h": 900,
+    "w": 1440
+  }
+}

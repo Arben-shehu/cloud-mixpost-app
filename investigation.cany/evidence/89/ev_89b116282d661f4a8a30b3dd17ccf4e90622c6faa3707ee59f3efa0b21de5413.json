@@ -1,0 +1,221 @@
+{
+  "id": "ev_89b116282d661f4a8a30b3dd17ccf4e90622c6faa3707ee59f3efa0b21de5413",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:65522/"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": false,
+    "visitor_view": false,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 1,
+      "headings": 1,
+      "images": 0,
+      "links": 2,
+      "outline": 5
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 1,
+          "value": "#f9f9f9"
+        },
+        {
+          "count": 1,
+          "value": "#ffffff"
+        },
+        {
+          "count": 1,
+          "value": "#3f3896"
+        }
+      ],
+      "css_variables": {
+        "--border": "#e5e5e5",
+        "--card": "#ffffff",
+        "--font": "Inter,ui-sans-serif,system-ui,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+        "--on-primary": "#ffffff",
+        "--page": "#f9f9f9",
+        "--primary": "#3f3896",
+        "--primary-active": "#332d7a",
+        "--primary-hover": "#4f46bb",
+        "--text": "#000000e6",
+        "--wordmark": "#4b5563"
+      },
+      "font_faces": [
+        {
+          "family": "Inter",
+          "status": "unloaded",
+          "style": "normal",
+          "weight": "400"
+        },
+        {
+          "family": "Inter",
+          "status": "loaded",
+          "style": "normal",
+          "weight": "500"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 1,
+          "value": "22px"
+        },
+        {
+          "count": 1,
+          "value": "16px"
+        },
+        {
+          "count": 1,
+          "value": "14px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 2,
+          "value": "500"
+        },
+        {
+          "count": 1,
+          "value": "600"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 2,
+          "value": "Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+        },
+        {
+          "count": 1,
+          "value": "ui-rounded, Nunito, \"Segoe UI\", Inter, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 1,
+          "value": "512px"
+        }
+      ],
+      "radii": [],
+      "shadows": [],
+      "spacing": [
+        {
+          "count": 7,
+          "value": "24px"
+        },
+        {
+          "count": 2,
+          "value": "48px"
+        },
+        {
+          "count": 2,
+          "value": "10px"
+        },
+        {
+          "count": 2,
+          "value": "8px"
+        },
+        {
+          "count": 2,
+          "value": "16px"
+        },
+        {
+          "count": 1,
+          "value": "12px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 1,
+          "value": "#4b5563"
+        },
+        {
+          "count": 1,
+          "value": "#000000e6"
+        },
+        {
+          "count": 1,
+          "value": "#ffffff"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "C:/dev/Craft Anything\\cloud-mixpost-app\\checks\\round-0",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 900,
+        "sha256": "5558e5791c83f7da93bd9df8cccd382cd543a0f1256a06627b9dd2cc3d4b2a68",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 900,
+        "sha256": "0f8171ce2b9c696439980222d7b2e2ba4c057e782c878ef1e3e64dcee2ae49b4",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 900,
+        "sha256": "59b1965228cbfbd76c0a1c4084d4c4d62f8078412eccc4fff8e64562217bcb15",
+        "width": 390
+      }
+    ],
+    "title": "Sign In - Planner",
+    "url": "http://127.0.0.1:65522/"
+  },
+  "summary": "Captured http://127.0.0.1:65522/: 3 screenshot(s), 5 outline items, 1 headings, 0 images, 2 links, 1 forms → C:/dev/Craft Anything\\cloud-mixpost-app\\checks\\round-0.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": false,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "cross_origin_css",
+      "message": "CSS custom properties and breakpoints from cross-origin stylesheets can't be read."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:65522/"
+    },
+    {
+      "kind": "path",
+      "value": "C:/dev/Craft Anything\\cloud-mixpost-app\\checks\\round-0"
+    }
+  ],
+  "links": []
+}
