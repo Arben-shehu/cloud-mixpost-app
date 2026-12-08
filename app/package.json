@@ -1,13 +1,19 @@
 {
-  "name": "post-planner-signin",
+  "name": "square-marketing",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "description": "Square Marketing: internal tool to plan posts, tasks and analytics per company project.",
   "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "start": "node build.mjs && node server/server.mjs",
+    "seed:demo": "node server/seed-demo.mjs --data=data-demo",
+    "demo": "node build.mjs && node server/server.mjs --data=data-demo --port=3001"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.0.0",
-    "@fontsource/onest": "^5.0.0"
+    "@fontsource/inter": "^5.0.0"
   }
 }
