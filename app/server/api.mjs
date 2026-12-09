@@ -21,7 +21,7 @@ const nowIso = () => new Date().toISOString();
 const today = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD in the server's time zone
 const notFound = (what) => new HttpError(404, `${what} not found.`);
 
-export function registerApi(route, { db, sessions, throttle, uploadsDir, maxUpload }) {
+export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir, maxUpload }) {
   const q = {
     userCount: db.prepare('SELECT COUNT(*) AS n FROM users'),
     userByEmail: db.prepare('SELECT * FROM users WHERE email = ?'),
@@ -112,6 +112,19 @@ export function registerApi(route, { db, sessions, throttle, uploadsDir, maxUplo
   });
 
   // ---------- team ----------
+  // ---------- my MCP keys ----------
+  route('GET', '/api/me/keys', (c) => db.prepare('SELECT id, name, created_at, last_used_at FROM api_keys WHERE user_id = ? ORDER BY id DESC').all(c.user.id));
+
+  route('POST', '/api/me/keys', (c) => {
+    const name = V.str(c.body.name, 'Name', { required: true, max: 100 });
+    return { ...apiKeys.create(c.user.id, name), name };
+  });
+
+  route('DELETE', '/api/me/keys/:id', (c) => {
+    if (!db.prepare('DELETE FROM api_keys WHERE id = ? AND user_id = ?').run(Number(c.params.id) || 0, c.user.id).changes) throw notFound('Key');
+    return { ok: true };
+  });
+
   route('GET', '/api/users', () => q.users.all().map(pubUser));
 
   route('POST', '/api/users', async (c) => {

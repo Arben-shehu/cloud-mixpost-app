@@ -1,0 +1,5 @@
+Square Marketing is running at http://127.0.0.1:3090
+Data folder: /home/shared-projects/square-marketing/app/data
+GET / 302 1ms
+GET / 302 1ms
+GET /login 200 2ms

@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sm
+  namespace: square-marketing
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: sm.square.al
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: sm, port: {number: 80}}
+  tls:
+    - hosts: [sm.square.al]
+      secretName: sm-square-tls

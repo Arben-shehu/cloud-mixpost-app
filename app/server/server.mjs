@@ -5,7 +5,8 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.mjs';
 import { HttpError, parseCookies, readJson, redirect, send, sendJson, serveStatic } from './http.mjs';
-import { COOKIE, loginThrottle, sessionStore } from './auth.mjs';
+import { COOKIE, apiKeyStore, loginThrottle, sessionStore } from './auth.mjs';
+import { handleMcp } from './mcp.mjs';
 import { registerApi } from './api.mjs';
 
 // Options: --data=<folder> --port=<n> --host=<address>, or the DATA_DIR / PORT / HOST environment variables.
@@ -23,6 +24,7 @@ const db = openDb(join(DATA_DIR, 'square-marketing.db'));
 const uploadsDir = join(DATA_DIR, 'uploads');
 mkdirSync(uploadsDir, { recursive: true });
 const sessions = sessionStore(db);
+const apiKeys = apiKeyStore(db);
 const throttle = loginThrottle();
 sessions.sweep();
 setInterval(() => sessions.sweep(), 3_600_000).unref();
@@ -30,7 +32,14 @@ setInterval(() => sessions.sweep(), 3_600_000).unref();
 const routes = [];
 const route = (method, pattern, handler, opts = {}) =>
   routes.push({ method, re: new RegExp(`^${pattern.replace(/:(\w+)/g, '(?<$1>[^/]+)')}$`), handler, ...opts });
-registerApi(route, { db, sessions, throttle, uploadsDir, maxUpload: MAX_UPLOAD });
+registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir, maxUpload: MAX_UPLOAD });
+
+const findRoute = (method, path) => {
+  let match;
+  const r = routes.find((x) => (match = x.re.exec(path)) && x.method === (method === 'HEAD' ? 'GET' : method));
+  if (!r) throw new HttpError(routes.some((x) => x.re.test(path)) ? 405 : 404, 'No such request.');
+  return [r, match.groups || {}];
+};
 
 const APP_PAGE = /^\/(?:projects|team|profile|p\/\d+(?:\/[a-z-]+)?)$/;
 const safeNext = (n) => (typeof n === 'string' && /^\/(?![/\\])/.test(n) && !/[\\\r\n]/.test(n) ? n : '/projects');
@@ -59,17 +68,29 @@ const server = createServer(async (req, res) => {
 
   try {
     if (isApi) {
-      let match;
-      const r = routes.find((x) => (match = x.re.exec(path)) && x.method === (req.method === 'HEAD' ? 'GET' : req.method));
-      if (!r) throw new HttpError(routes.some((x) => x.re.test(path)) ? 405 : 404, 'No such request.');
+      const [r, params] = findRoute(req.method, path);
       if (!r.public && !user) throw new HttpError(401, 'Log in first.');
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         if (req.headers['x-requested-with'] !== 'fetch' || !sameOrigin(req)) throw new HttpError(403, 'Request refused.');
       }
       const body = r.rawBody || req.method === 'GET' || req.method === 'HEAD' || req.method === 'DELETE' ? {} : await readJson(req);
-      const out = await r.handler({ req, res, params: match.groups || {}, user, token, ip, secure, body, query: url.searchParams });
+      const out = await r.handler({ req, res, params, user, token, ip, secure, body, query: url.searchParams });
       if (!res.headersSent) sendJson(res, 200, out ?? { ok: true });
       return;
+    }
+    if (path === '/mcp') {
+      if (req.method !== 'POST') return send(res, 405, 'Method not allowed', { 'Content-Type': 'text/plain', Allow: 'POST' });
+      if (!sameOrigin(req)) throw new HttpError(403, 'Request refused.');
+      const mcpUser = apiKeys.user(/^Bearer\s+(\S+)$/i.exec(req.headers.authorization || '')?.[1]);
+      if (!mcpUser) throw new HttpError(401, 'Missing or wrong key. Create one in Square Marketing under Your profile, Connect to Claude.');
+      const call = async (method, p, body = {}) => {
+        const u = new URL(p, 'http://local');
+        const [r, params] = findRoute(method, u.pathname);
+        if (r.public || r.rawBody) throw new HttpError(400, 'Not available here.');
+        return (await r.handler({ req: null, res: null, params, user: mcpUser, token: null, ip, secure, body, query: u.searchParams })) ?? { ok: true };
+      };
+      const out = await handleMcp(await readJson(req), call);
+      return out ? sendJson(res, 200, out) : send(res, 202, '');
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed', { 'Content-Type': 'text/plain' });
     if (path === '/') return redirect(res, user ? '/projects' : '/login');

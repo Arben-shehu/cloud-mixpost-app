@@ -55,6 +55,28 @@ export function sessionStore(db) {
   };
 }
 
+// Personal keys for the MCP endpoint. Only the hash is stored; the key is shown once.
+export function apiKeyStore(db) {
+  const insert = db.prepare('INSERT INTO api_keys (user_id, name, token_hash) VALUES (?, ?, ?)');
+  const lookup = db.prepare(`SELECT u.id, u.email, u.name, u.role, u.active, u.lang, k.id AS key_id FROM api_keys k
+    JOIN users u ON u.id = k.user_id WHERE k.token_hash = ? AND u.active = 1`);
+  const touch = db.prepare('UPDATE api_keys SET last_used_at = ? WHERE id = ?');
+  return {
+    create(userId, name) {
+      const key = `smk_${randomBytes(32).toString('base64url')}`;
+      return { id: Number(insert.run(userId, name, sha256(key)).lastInsertRowid), key };
+    },
+    user(key) {
+      if (typeof key !== 'string' || !key.startsWith('smk_')) return null;
+      const row = lookup.get(sha256(key));
+      if (!row) return null;
+      const { key_id, ...u } = row;
+      touch.run(new Date().toISOString(), key_id);
+      return u;
+    },
+  };
+}
+
 export function sessionCookie(token, { maxAge, secure }) {
   const parts = [`${COOKIE}=${token}`, 'Path=/', 'HttpOnly', 'SameSite=Lax'];
   if (maxAge != null) parts.push(`Max-Age=${Math.floor(maxAge)}`);

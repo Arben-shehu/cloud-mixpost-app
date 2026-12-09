@@ -1,0 +1,66 @@
+// Run: node --test server/mcp.test.mjs   (throwaway server on a temp data dir, drives /mcp like Claude does)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const APP = new URL('..', import.meta.url).pathname;
+const PORT = 3900 + Math.floor(Math.random() * 90);
+const BASE = `http://127.0.0.1:${PORT}`;
+const J = { 'content-type': 'application/json', 'x-requested-with': 'fetch' };
+
+test('/mcp: keys, tools, permissions', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'sm-mcp-'));
+  const srv = spawn('node', ['server/server.mjs', `--data=${dir}`, `--port=${PORT}`], { cwd: APP, stdio: 'ignore' });
+  t.after(() => { srv.kill(); rmSync(dir, { recursive: true, force: true }); });
+  for (let i = 0; i < 50; i++) { try { await fetch(`${BASE}/api/session`); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
+
+  const setup = await fetch(`${BASE}/api/setup`, { method: 'POST', headers: J, body: JSON.stringify({ name: 'A', email: 'a@x.al', password: 'password1' }) });
+  const cookie = setup.headers.getSetCookie()[0].split(';')[0];
+  const web = async (method, path, body) => (await fetch(BASE + path, { method, headers: { ...J, cookie }, body: body && JSON.stringify(body) })).json();
+  await web('POST', '/api/users', { name: 'M', email: 'm@x.al', password: 'password1', role: 'member' });
+  const { key, id: keyId } = await web('POST', '/api/me/keys', { name: 'test' });
+  assert.match(key, /^smk_/);
+
+  // member key: log in as the member and make their own key
+  const ml = await fetch(`${BASE}/api/login`, { method: 'POST', headers: J, body: JSON.stringify({ email: 'm@x.al', password: 'password1' }) });
+  const mKey = (await (await fetch(`${BASE}/api/me/keys`, { method: 'POST', headers: { ...J, cookie: ml.headers.getSetCookie()[0].split(';')[0] }, body: '{"name":"m"}' })).json()).key;
+
+  let id = 0;
+  const rpc = async (k, method, params) => {
+    const r = await fetch(`${BASE}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', authorization: `Bearer ${k}` }, body: JSON.stringify({ jsonrpc: '2.0', id: ++id, method, params }) });
+    return r.status === 200 ? (await r.json()) : r.status;
+  };
+  const call = async (k, name, args) => (await rpc(k, 'tools/call', { name, arguments: args })).result;
+  const ok = async (k, name, args) => { const r = await call(k, name, args); assert.ok(!r.isError, `${name}: ${r.content[0].text}`); return JSON.parse(r.content[0].text); };
+
+  assert.equal(await rpc('smk_wrong', 'ping'), 401);
+  assert.equal(await rpc(undefined, 'ping'), 401);
+  assert.equal((await rpc(key, 'initialize', { protocolVersion: '2025-06-18' })).result.serverInfo.name, 'square-marketing');
+  const note = await fetch(`${BASE}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` }, body: '{"jsonrpc":"2.0","method":"notifications/initialized"}' });
+  assert.equal(note.status, 202);
+  assert.equal((await fetch(`${BASE}/mcp`)).status, 405);
+  const names = (await rpc(key, 'tools/list')).result.tools.map((x) => x.name);
+  for (const n of ['create_project', 'create_post', 'update_metric', 'delete_project', 'create_user']) assert.ok(names.includes(n), n);
+
+  assert.equal((await ok(key, 'whoami', {})).user.email, 'a@x.al');
+  const p = await ok(key, 'create_project', { name: 'Square Software' });
+  const acc = await ok(key, 'create_account', { project_id: p.id, platform: 'linkedin', name: 'Square', url: 'https://www.linkedin.com/company/squaresoftware' });
+  const post = await ok(mKey, 'create_post', { project_id: p.id, body: 'Hello', status: 'scheduled', scheduled_at: '2030-01-01T10:00:00Z', account_ids: [acc.id] });
+  assert.deepEqual((await ok(mKey, 'update_post', { project_id: p.id, post_id: post.id, body: 'Hi' })).account_ids, [acc.id]);
+  await ok(key, 'create_metric', { project_id: p.id, account_id: acc.id, date: '2026-12-01', followers: 10 });
+  assert.equal((await ok(key, 'update_project', { project_id: p.id, brand: { tone: 'friendly' } })).brand.tone, 'friendly');
+
+  // validation, roles, and IDs can't smuggle in another path
+  assert.ok((await call(key, 'create_account', { project_id: p.id, platform: 'myspace', name: 'x', url: 'https://x.y' })).isError);
+  assert.match((await call(mKey, 'delete_project', { project_id: p.id })).content[0].text, /Only admins/);
+  assert.ok((await call(key, 'list_tasks', { project_id: '1/../../users' })).isError);
+  assert.equal((await rpc(key, 'tools/call', { name: 'toString', arguments: {} })).error.code, -32602);
+
+  // deleting the key cuts access at once
+  await web('DELETE', `/api/me/keys/${keyId}`);
+  assert.equal(await rpc(key, 'ping'), 401);
+  assert.equal((await web('GET', '/api/me/keys')).length, 0);
+});
