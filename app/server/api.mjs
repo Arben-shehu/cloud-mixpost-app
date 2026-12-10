@@ -29,19 +29,29 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     users: db.prepare('SELECT * FROM users ORDER BY active DESC, name COLLATE NOCASE'),
     activeAdmins: db.prepare("SELECT COUNT(*) AS n FROM users WHERE role = 'admin' AND active = 1"),
     project: db.prepare('SELECT * FROM projects WHERE id = ?'),
+    member: db.prepare('SELECT 1 AS ok FROM project_members WHERE project_id = ? AND user_id = ?'),
+    memberIds: db.prepare('SELECT user_id FROM project_members WHERE project_id = ? ORDER BY user_id'),
   };
   const pubUser = (u) => u && { id: u.id, email: u.email, name: u.name, role: u.role, active: !!u.active, lang: u.lang || 'sq' };
   const LANGS = ['sq', 'en'];
   const requireAdmin = (c) => { if (c.user.role !== 'admin') throw new HttpError(403, 'Only admins can do that.'); };
-  const getProject = (pid) => {
+  // Admins see every project; everyone else only the ones they were added to.
+  const canSee = (pid, u) => u.role === 'admin' || !!q.member.get(pid, u.id);
+  const getProject = (pid, user) => {
     const p = q.project.get(Number(pid) || 0);
-    if (!p) throw notFound('Project');
+    if (!p || !canSee(p.id, user)) throw notFound('Project');
     return p;
+  };
+  const requireOwner = (c, p) => {
+    if (c.user.role !== 'admin' && p.created_by !== c.user.id) throw new HttpError(403, 'Only the project owner or an admin can change who is on it.');
   };
   const projectOut = (p) => {
     let brand = {};
     try { brand = JSON.parse(p.brand); } catch { /* keep empty */ }
-    return { id: p.id, name: p.name, description: p.description, color: p.color, archived: !!p.archived, brand, created_at: p.created_at };
+    return {
+      id: p.id, name: p.name, description: p.description, color: p.color, archived: !!p.archived, brand, created_at: p.created_at,
+      created_by: p.created_by, member_ids: q.memberIds.all(p.id).map((r) => r.user_id),
+    };
   };
   const login = (c, userId, remember) => {
     const s = sessions.create(userId, remember);
@@ -166,9 +176,11 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
       (SELECT COUNT(*) FROM tasks t WHERE t.project_id = p.id AND t.status != 'done' AND t.due_date < ?) AS overdue_tasks,
       (SELECT COUNT(*) FROM posts x WHERE x.project_id = p.id AND x.status = 'scheduled' AND x.scheduled_at >= ?) AS scheduled_posts,
       (SELECT COUNT(*) FROM accounts a WHERE a.project_id = p.id) AS accounts
-    FROM projects p WHERE p.archived = ? ORDER BY p.name COLLATE NOCASE`);
+    FROM projects p WHERE p.archived = ?
+      AND (? = 'admin' OR EXISTS (SELECT 1 FROM project_members m WHERE m.project_id = p.id AND m.user_id = ?))
+    ORDER BY p.name COLLATE NOCASE`);
 
-  route('GET', '/api/projects', (c) => projectList.all(today(), nowIso(), c.query.get('archived') === '1' ? 1 : 0).map((p) => ({
+  route('GET', '/api/projects', (c) => projectList.all(today(), nowIso(), c.query.get('archived') === '1' ? 1 : 0, c.user.role, c.user.id).map((p) => ({
     ...projectOut(p), open_tasks: p.open_tasks, overdue_tasks: p.overdue_tasks, scheduled_posts: p.scheduled_posts, accounts: p.accounts,
   })));
 
@@ -180,15 +192,19 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
 
   route('POST', '/api/projects', (c) => {
     const p = cleanProject(c.body);
-    const id = db.prepare('INSERT INTO projects (name, description, color, created_by) VALUES (?, ?, ?, ?)')
-      .run(p.name, p.description, p.color, c.user.id).lastInsertRowid;
-    return projectOut(getProject(id));
+    const id = tx(db, () => {
+      const id = db.prepare('INSERT INTO projects (name, description, color, created_by) VALUES (?, ?, ?, ?)')
+        .run(p.name, p.description, p.color, c.user.id).lastInsertRowid;
+      db.prepare('INSERT INTO project_members (project_id, user_id) VALUES (?, ?)').run(id, c.user.id);
+      return id;
+    });
+    return projectOut(getProject(id, c.user));
   });
 
-  route('GET', '/api/projects/:pid', (c) => projectOut(getProject(c.params.pid)));
+  route('GET', '/api/projects/:pid', (c) => projectOut(getProject(c.params.pid, c.user)));
 
   route('PATCH', '/api/projects/:pid', (c) => {
-    const cur = projectOut(getProject(c.params.pid));
+    const cur = projectOut(getProject(c.params.pid, c.user));
     const p = cleanProject({ ...cur, ...c.body });
     const archived = c.body.archived === undefined ? cur.archived : c.body.archived === true;
     let brand = cur.brand;
@@ -198,12 +214,31 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     }
     db.prepare('UPDATE projects SET name = ?, description = ?, color = ?, archived = ?, brand = ?, updated_at = ? WHERE id = ?')
       .run(p.name, p.description, p.color, archived ? 1 : 0, JSON.stringify(brand), nowIso(), cur.id);
-    return projectOut(getProject(cur.id));
+    return projectOut(getProject(cur.id, c.user));
+  });
+
+  // ---------- project members ----------
+  route('POST', '/api/projects/:pid/members', (c) => {
+    const p = getProject(c.params.pid, c.user);
+    requireOwner(c, p);
+    const u = q.userById.get(V.id(c.body.user_id, 'Person', { required: true }));
+    if (!u || !u.active) throw bad('That person is not on the team.');
+    db.prepare('INSERT OR IGNORE INTO project_members (project_id, user_id) VALUES (?, ?)').run(p.id, u.id);
+    return projectOut(getProject(p.id, c.user));
+  });
+
+  route('DELETE', '/api/projects/:pid/members/:uid', (c) => {
+    const p = getProject(c.params.pid, c.user);
+    requireOwner(c, p);
+    const uid = Number(c.params.uid) || 0;
+    if (uid === p.created_by) throw bad("The project's owner can't be removed from it.");
+    if (!db.prepare('DELETE FROM project_members WHERE project_id = ? AND user_id = ?').run(p.id, uid).changes) throw notFound('Member');
+    return projectOut(getProject(p.id, c.user));
   });
 
   route('DELETE', '/api/projects/:pid', async (c) => {
     requireAdmin(c);
-    const p = getProject(c.params.pid);
+    const p = getProject(c.params.pid, c.user);
     const files = db.prepare('SELECT stored_name FROM media WHERE project_id = ?').all(p.id);
     db.prepare('DELETE FROM projects WHERE id = ?').run(p.id);
     await Promise.all(files.map((f) => unlink(join(uploadsDir, f.stored_name)).catch(() => {})));
@@ -211,7 +246,7 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
   });
 
   route('GET', '/api/projects/:pid/overview', (c) => {
-    const p = getProject(c.params.pid);
+    const p = getProject(c.params.pid, c.user);
     const now = nowIso();
     const in7 = new Date(Date.now() + 7 * 86_400_000).toISOString();
     const ago30 = new Date(Date.now() - 30 * 86_400_000).toISOString();
@@ -235,16 +270,21 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
   route('GET', '/api/my-tasks', (c) => db.prepare(`
     SELECT t.*, p.name AS project_name, p.color AS project_color FROM tasks t JOIN projects p ON p.id = t.project_id
     WHERE t.assignee_id = ? AND t.status != 'done' AND p.archived = 0
-    ORDER BY t.due_date IS NULL, t.due_date, t.id LIMIT 50`).all(c.user.id));
+      AND (? = 'admin' OR EXISTS (SELECT 1 FROM project_members m WHERE m.project_id = p.id AND m.user_id = t.assignee_id))
+    ORDER BY t.due_date IS NULL, t.due_date, t.id LIMIT 50`).all(c.user.id, c.user.role));
 
   // ---------- project items: tasks, posts, accounts, templates, metrics ----------
   const accountIdsOf = (pid) => new Set(db.prepare('SELECT id FROM accounts WHERE project_id = ?').all(pid).map((r) => r.id));
   const ENTITIES = {
     tasks: {
       order: "status = 'done', due_date IS NULL, due_date, id",
-      clean: (s) => {
+      clean: (s, pid, cur) => {
         const assignee = V.id(s.assignee_id, 'Assignee');
-        if (assignee && !q.userById.get(assignee)) throw bad('That person is not on the team.');
+        // Checked only on change, so a task whose assignee later left the project can still be edited.
+        if (assignee && assignee !== cur?.assignee_id) {
+          const u = q.userById.get(assignee);
+          if (!u || !canSee(pid, u)) throw bad('That person is not on this project.');
+        }
         return {
           title: V.str(s.title, 'Title', { required: true, max: 200 }),
           notes: V.str(s.notes, 'Notes', { max: 5000 }),
@@ -332,12 +372,12 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     };
 
     route('GET', `/api/projects/:pid/${kind}`, (c) => {
-      const p = getProject(c.params.pid);
+      const p = getProject(c.params.pid, c.user);
       return db.prepare(`SELECT * FROM ${kind} WHERE project_id = ? ORDER BY ${E.order}`).all(p.id).map(E.out);
     });
 
     route('POST', `/api/projects/:pid/${kind}`, (c) => {
-      const p = getProject(c.params.pid);
+      const p = getProject(c.params.pid, c.user);
       const row = E.clean(c.body, p.id);
       const cols = Object.keys(row);
       const id = write(kind, () => db.prepare(`INSERT INTO ${kind} (project_id, created_by, ${cols.join(', ')}) VALUES (?, ?, ${cols.map(() => '?').join(', ')})`)
@@ -346,9 +386,9 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     });
 
     route('PATCH', `/api/projects/:pid/${kind}/:id`, (c) => {
-      const p = getProject(c.params.pid);
+      const p = getProject(c.params.pid, c.user);
       const cur = E.out(getOne(p.id, c.params.id));
-      const row = E.clean({ ...cur, ...c.body }, p.id);
+      const row = E.clean({ ...cur, ...c.body }, p.id, cur);
       const cols = Object.keys(row);
       write(kind, () => db.prepare(`UPDATE ${kind} SET ${cols.map((k) => `${k} = ?`).join(', ')}, updated_at = ? WHERE id = ? AND project_id = ?`)
         .run(...Object.values(row), nowIso(), cur.id, p.id));
@@ -356,7 +396,7 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     });
 
     route('DELETE', `/api/projects/:pid/${kind}/:id`, (c) => {
-      const p = getProject(c.params.pid);
+      const p = getProject(c.params.pid, c.user);
       const cur = getOne(p.id, c.params.id);
       db.prepare(`DELETE FROM ${kind} WHERE id = ?`).run(cur.id);
       return { ok: true };
@@ -367,12 +407,12 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
   const mediaOut = (m) => ({ id: m.id, name: m.name, mime: m.mime, size: m.size, uploaded_by: m.uploaded_by, created_at: m.created_at, url: `/files/${m.id}` });
 
   route('GET', '/api/projects/:pid/media', (c) => {
-    const p = getProject(c.params.pid);
+    const p = getProject(c.params.pid, c.user);
     return db.prepare('SELECT * FROM media WHERE project_id = ? ORDER BY id DESC').all(p.id).map(mediaOut);
   });
 
   route('POST', '/api/projects/:pid/media', async (c) => {
-    const p = getProject(c.params.pid);
+    const p = getProject(c.params.pid, c.user);
     const mime = (c.req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
     const ext = MEDIA_TYPES[mime];
     if (!ext) throw bad('Only images (PNG, JPG, GIF, WebP, AVIF) and videos (MP4, WebM, MOV) can be uploaded.', 415);
@@ -406,7 +446,7 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
   }, { rawBody: true });
 
   route('DELETE', '/api/projects/:pid/media/:id', async (c) => {
-    const p = getProject(c.params.pid);
+    const p = getProject(c.params.pid, c.user);
     const m = db.prepare('SELECT * FROM media WHERE id = ? AND project_id = ?').get(Number(c.params.id) || 0, p.id);
     if (!m) throw notFound('File');
     db.prepare('DELETE FROM media WHERE id = ?').run(m.id);
@@ -416,7 +456,7 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
 
   route('GET', '/files/:id', async (c) => {
     const m = db.prepare('SELECT * FROM media WHERE id = ?').get(Number(c.params.id) || 0);
-    if (!m) throw notFound('File');
+    if (!m || !canSee(m.project_id, c.user)) throw notFound('File');
     const file = join(uploadsDir, m.stored_name);
     try { await stat(file); } catch { throw notFound('File'); }
     await serveUpload(c.req, c.res, file, m);

@@ -115,13 +115,22 @@ CREATE TABLE IF NOT EXISTS api_keys (
   last_used_at TEXT
 );
 CREATE INDEX IF NOT EXISTS api_keys_user ON api_keys(user_id);
+CREATE TABLE IF NOT EXISTS project_members (
+  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  PRIMARY KEY (project_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS project_members_user ON project_members(user_id);
 `;
 
 export function openDb(file) {
   mkdirSync(dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
+  const hadMembers = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'project_members'").get();
   db.exec(SCHEMA);
+  // Before per-project access everyone worked in every project: keep that for existing data.
+  if (!hadMembers) db.exec('INSERT OR IGNORE INTO project_members (project_id, user_id) SELECT p.id, u.id FROM projects p, users u');
   // Later additions to existing databases.
   const userCols = db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
   if (!userCols.includes('lang')) db.exec("ALTER TABLE users ADD COLUMN lang TEXT NOT NULL DEFAULT 'sq'");

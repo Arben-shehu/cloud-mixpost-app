@@ -4,8 +4,11 @@ import { $, $$, api, dueLabel, fmtDate, formDialog, html, icon, initials, setHtm
 export const STATUSES = [['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done']];
 const PRIORITIES = [['normal', 'Normal'], ['high', 'High'], ['low', 'Low']];
 
+// Who can be given tasks here: the project's members and admins (admins see every project).
+const onProject = (ctx, u) => u.role === 'admin' || ctx.project.member_ids.includes(u.id);
+
 function taskFields(ctx, task) {
-  const people = ctx.users.filter((u) => u.active || u.id === task?.assignee_id);
+  const people = ctx.users.filter((u) => (u.active && onProject(ctx, u)) || u.id === task?.assignee_id);
   return [
     { name: 'title', label: t('Task'), required: true, max: 200, placeholder: t('What needs doing?') },
     { name: 'notes', label: t('Notes'), type: 'textarea', rows: 4, optional: true, max: 5000, placeholder: t('Details, links, briefs…') },
@@ -38,7 +41,7 @@ export async function render(main, ctx) {
   let tasks = await api(`/projects/${ctx.pid}/tasks`);
   let query = '';
   let who = localStorage.getItem('sm.tasks.who') || 'all';
-  if (who !== 'all' && who !== 'me' && who !== 'none' && !ctx.users.some((u) => String(u.id) === who)) who = 'all';
+  if (who !== 'all' && who !== 'me' && who !== 'none' && !ctx.users.some((u) => String(u.id) === who && onProject(ctx, u))) who = 'all';
   let showAllDone = false;
 
   setHtml(main, html`
@@ -49,7 +52,7 @@ export async function render(main, ctx) {
           <option value="all">${t("Everyone's tasks")}</option>
           <option value="me">${t('Assigned to me')}</option>
           <option value="none">${t('Not assigned')}</option>
-          ${ctx.users.filter((u) => u.active && u.id !== ctx.me.id).map((u) => html`<option value="${u.id}">${u.name}</option>`)}
+          ${ctx.users.filter((u) => u.active && u.id !== ctx.me.id && onProject(ctx, u)).map((u) => html`<option value="${u.id}">${u.name}</option>`)}
         </select>
       </label>
       <span class="grow"></span>

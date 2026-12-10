@@ -59,7 +59,7 @@ const TOOLS = {
     schema: obj({ archived: { type: 'boolean', description: 'List archived projects instead' } }),
     run: (call, a) => call('GET', `/api/projects${a.archived ? '?archived=1' : ''}`),
   },
-  get_project: { description: 'One project, including brand voice.', schema: obj(pid, ['project_id']), run: (call, a) => call('GET', `/api/projects/${a.project_id}`) },
+  get_project: { description: 'One project, including brand voice, owner (created_by) and member_ids.', schema: obj(pid, ['project_id']), run: (call, a) => call('GET', `/api/projects/${a.project_id}`) },
   project_overview: { description: 'Project dashboard summary.', schema: obj(pid, ['project_id']), run: (call, a) => call('GET', `/api/projects/${a.project_id}/overview`) },
   create_project: {
     description: 'Create a project.',
@@ -77,6 +77,16 @@ const TOOLS = {
   delete_project: {
     description: 'Permanently delete a project and everything in it (admin only). Cannot be undone.',
     schema: obj(pid, ['project_id']), run: (call, a) => call('DELETE', `/api/projects/${a.project_id}`),
+  },
+  add_project_member: {
+    description: 'Give a team member access to a project (project owner or admin). They then see and work in it.',
+    schema: obj({ ...pid, user_id: int('User ID from list_users') }, ['project_id', 'user_id']),
+    run: (call, a) => call('POST', `/api/projects/${a.project_id}/members`, { user_id: a.user_id }),
+  },
+  remove_project_member: {
+    description: "Take a member's access to a project away (project owner or admin).",
+    schema: obj({ ...pid, user_id: int('User ID') }, ['project_id', 'user_id']),
+    run: (call, a) => call('DELETE', `/api/projects/${a.project_id}/members/${a.user_id}`),
   },
   my_tasks: { description: 'Open tasks assigned to me across projects.', schema: obj({}), run: (call) => call('GET', '/api/my-tasks') },
   list_media: { description: "Project's media library (file links are relative to https://sm.square.al).", schema: obj(pid, ['project_id']), run: (call, a) => call('GET', `/api/projects/${a.project_id}/media`) },

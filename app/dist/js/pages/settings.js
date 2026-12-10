@@ -1,5 +1,5 @@
 // Project details, its brand voice (the guide everyone writes posts by), and archive / delete.
-import { $, PROJECT_COLORS, api, confirmDialog, html, icon, setHtml, t, toast } from '../lib.js';
+import { $, PROJECT_COLORS, api, confirmDialog, html, icon, initials, setHtml, t, toast } from '../lib.js';
 
 const BRAND = [
   ['business_name', 'Name people know it by', 'input', 'e.g. Square Software'],
@@ -31,6 +31,8 @@ export async function render(main, ctx) {
         <div class="form-foot"><button class="btn btn-primary" type="submit">${t('Save project')}</button></div>
       </form>
 
+      <section class="card form-card" data-members></section>
+
       <form class="card form-card" data-form="brand" novalidate>
         <h3>${t('Brand voice')}</h3>
         <p class="muted">${t('A short guide everyone on the project writes by. It shows up for anyone writing posts.')}</p>
@@ -53,6 +55,41 @@ export async function render(main, ctx) {
         </div>` : ''}
       </section>
     </div>`);
+
+  // People on the project: the owner (who created it) or an admin adds and removes them.
+  const membersBox = $('[data-members]', main);
+  const drawMembers = () => {
+    const pr = ctx.project;
+    const canManage = ctx.isAdmin() || pr.created_by === ctx.me.id;
+    const others = ctx.users.filter((u) => u.active && !pr.member_ids.includes(u.id));
+    setHtml(membersBox, html`
+      <h3>${t('People on this project')}</h3>
+      <p class="muted">${t('Only these people and admins can see and work in this project.')}</p>
+      <ul class="rows">${ctx.users.filter((u) => pr.member_ids.includes(u.id)).map((u) => html`
+        <li class="row">
+          <span class="avatar">${initials(u.name)}</span>
+          <span class="row-main"><b>${u.name}${u.id === ctx.me.id ? ` (${t('you')})` : ''}</b><span class="muted">${u.email}</span></span>
+          ${u.id === pr.created_by ? html`<span class="pill">${t('Owner')}</span>`
+            : canManage ? html`<button class="icon-btn sm" type="button" data-remove-member="${u.id}" aria-label="${t('Remove {name} from the project', { name: u.name })}">${icon.trash}</button>` : ''}
+        </li>`)}</ul>
+      ${canManage && others.length ? html`<form class="form-foot" data-form="member">
+        <label class="sr" for="m-add">${t('Person to add')}</label>
+        <select class="select" id="m-add" name="user_id">${others.map((u) => html`<option value="${u.id}">${u.name}</option>`)}</select>
+        <button class="btn btn-primary" type="submit">${icon.plus}${t('Add to project')}</button>
+      </form>` : ''}`);
+  };
+  const changeMembers = async (path, method, msg) => {
+    try {
+      ctx.project = await api(`/projects/${p.id}/members${path}`, { method, body: method === 'POST' ? { user_id: Number(membersBox.querySelector('select').value) } : undefined });
+      toast(msg);
+      drawMembers();
+    } catch (err) { toast(err.message, 'error'); }
+  };
+  membersBox.addEventListener('submit', (e) => {
+    e.preventDefault();
+    changeMembers('', 'POST', t('Added to the project.'));
+  });
+  drawMembers();
 
   const save = async (form, body, msg) => {
     const err = $('.form-error', form);
@@ -88,6 +125,8 @@ export async function render(main, ctx) {
   });
 
   main.onclick = async (e) => {
+    const rm = e.target.closest('[data-remove-member]');
+    if (rm) changeMembers(`/${rm.dataset.removeMember}`, 'DELETE', t('Removed from the project.'));
     if (e.target.closest('[data-archive]')) {
       const archived = !ctx.project.archived;
       if (archived && !(await confirmDialog({ title: t('Archive this project?'), text: t('It will be hidden from the projects list. You can bring it back from “Show archived”.'), confirm: t('Archive') }))) return;

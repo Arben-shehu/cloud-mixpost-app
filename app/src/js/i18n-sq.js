@@ -368,8 +368,8 @@ export default {
   'Every task, post, account, number, template and file in it will be deleted for good. This cannot be undone.': 'Çdo detyrë, postim, llogari, numër, shabllon dhe skedar i tij do të fshihet përgjithmonë. Ky veprim nuk kthehet mbrapsht.',
 
   // ---------- team ----------
-  'Member: works in every project': 'Anëtar: punon në çdo projekt',
-  'Admin: also manages the team and deletes projects': 'Admin: menaxhon edhe ekipin dhe fshin projekte',
+  'Member: works in the projects they are added to': 'Anëtar: punon në projektet ku është shtuar',
+  'Admin: sees every project, manages the team and deletes projects': 'Admin: sheh çdo projekt, menaxhon ekipin dhe fshin projekte',
   'Add a team member': 'Shto një anëtar në ekip',
   'Role': 'Roli',
   'New password': 'Fjalëkalimi i ri',
@@ -377,7 +377,7 @@ export default {
   'At least 8 characters. Give it to them in person; they can change it under Your profile.': 'Të paktën 8 karaktere. Jepjani personalisht; mund ta ndryshojë te Profili im.',
   'Account is on (they can log in)': 'Llogaria është aktive (mund të hyjë)',
   'Add member': 'Shto anëtar',
-  'Everyone here can log in and work in every project. There is no public sign-up: people get in only when an admin adds them.': 'Të gjithë këtu mund të hyjnë dhe të punojnë në çdo projekt. Nuk ka regjistrim publik: hyn vetëm kush shtohet nga një admin.',
+  'Everyone here can log in. Members work in the projects they are added to (under a project’s Settings); admins see all of them. There is no public sign-up: people get in only when an admin adds them.': 'Të gjithë këtu mund të hyjnë. Anëtarët punojnë në projektet ku janë shtuar (te Cilësimet e projektit); adminët i shohin të gjitha. Nuk ka regjistrim publik: hyn vetëm kush shtohet nga një admin.',
   'Admin': 'Admin',
   'Member': 'Anëtar',
   'Turned off': 'Joaktive',
@@ -470,4 +470,18 @@ export default {
   'Copy command': 'Kopjo komandën',
   'Other MCP apps: server URL {url}, header Authorization: Bearer and the key.': 'Aplikacione të tjera MCP: adresa e serverit {url}, header Authorization: Bearer dhe çelësi.',
   'Key not found.': 'Çelësi nuk u gjet.',
+
+  // ---------- project members ----------
+  'People on this project': 'Njerëzit në këtë projekt',
+  'Only these people and admins can see and work in this project.': 'Vetëm këta njerëz dhe adminët mund ta shohin dhe të punojnë në këtë projekt.',
+  'Owner': 'Pronari',
+  'Remove {name} from the project': 'Hiqe {name} nga projekti',
+  'Person to add': 'Personi për t’u shtuar',
+  'Add to project': 'Shto në projekt',
+  'Added to the project.': 'U shtua në projekt.',
+  'Removed from the project.': 'U hoq nga projekti.',
+  'Only the project owner or an admin can change who is on it.': 'Vetëm pronari i projektit ose një admin mund të ndryshojë kush është në të.',
+  "The project's owner can't be removed from it.": 'Pronari i projektit nuk mund të hiqet prej tij.',
+  'That person is not on this project.': 'Ky person nuk është në këtë projekt.',
+  'Member not found.': 'Anëtari nuk u gjet.',
 };

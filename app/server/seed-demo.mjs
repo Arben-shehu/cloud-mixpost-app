@@ -72,6 +72,8 @@ tx(db, () => {
   account.run(p2, 'website', 'Campaign page', 'https://example.com/spring', admin);
   task.run(p2, 'Get the client to approve the launch video', '', 'todo', 'high', admin, ymd(day(1)), admin);
   task.run(p2, 'Brief the designer on story templates', '', 'doing', 'normal', member, ymd(day(4)), admin);
+  const addMember = db.prepare('INSERT INTO project_members (project_id, user_id) VALUES (?, ?)');
+  for (const pid of [p1, p2]) for (const uid of [admin, member]) addMember.run(pid, uid);
   post.run(p2, 'Spring is here. Something new is coming on Monday.', 'scheduled', day(2, 12).toISOString(), '', JSON.stringify([tt]), admin);
 });
 
