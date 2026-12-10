@@ -38,7 +38,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: sm
-          image: localhost:5000/square-marketing/app:2.1.0
+          image: localhost:5000/square-marketing/app:2.2.0
           ports:
             - containerPort: 3000
           securityContext:
