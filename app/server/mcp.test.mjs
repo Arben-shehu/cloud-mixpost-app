@@ -81,9 +81,23 @@ test('/mcp: keys, tools, permissions', async (t) => {
   assert.match(await err(mKey, 'list_tasks', { project_id: p.id }), /Project not found/);
   assert.ok(!(await ok(mKey, 'my_tasks', {})).some((x) => x.id === task.id));
   assert.equal((await ok(key, 'update_task', { project_id: p.id, task_id: task.id, title: 'T2' })).title, 'T2');
-  // deleting a file takes it out of its posts, which stay editable
+  // a PDF can be attached to a task; deleting a file takes it out of its posts and tasks, which stay editable
+  const pdf = await (await fetch(`${BASE}/api/projects/${p.id}/media`, { method: 'POST', headers: { cookie, 'content-type': 'application/pdf', 'x-requested-with': 'fetch', 'x-file-name': 'brief.pdf' }, body: new TextEncoder().encode('%PDF-1.4') })).json();
+  assert.equal(pdf.mime, 'application/pdf');
+  assert.equal((await ok(key, 'update_media', { project_id: p.id, media_id: pdf.id, category: '  Briefs  ' })).category, 'Briefs');
+  assert.equal((await ok(key, 'list_media', { project_id: p.id })).find((x) => x.id === pdf.id).category, 'Briefs');
+  const withFiles = await ok(key, 'update_task', { project_id: p.id, task_id: task.id, media_ids: [pdf.id, file.id] });
+  assert.deepEqual(withFiles.media_ids, [pdf.id, file.id]);
+  assert.match(await err(key, 'update_task', { project_id: p.id, task_id: task.id, media_ids: [9999] }), /media library/);
   await ok(key, 'delete_media', { project_id: p.id, media_id: file.id });
   assert.deepEqual((await ok(key, 'update_post', { project_id: p.id, post_id: carousel.id, body: 'Carousel 2' })).media_ids, []);
+  assert.deepEqual((await ok(key, 'update_task', { project_id: p.id, task_id: task.id, title: 'T3' })).media_ids, [pdf.id]);
+  // a post can say which task it was made for; deleting the task keeps the post
+  const fromTask = await ok(key, 'create_post', { project_id: p.id, body: 'From task', task_id: task.id, media_ids: [pdf.id] });
+  assert.equal(fromTask.task_id, task.id);
+  assert.match(await err(key, 'create_post', { project_id: p.id, body: 'x', task_id: 9999 }), /not part of this project/);
+  await ok(key, 'delete_task', { project_id: p.id, task_id: task.id });
+  assert.equal((await ok(key, 'list_posts', { project_id: p.id })).find((x) => x.id === fromTask.id).task_id, null);
 
   // validation, roles, and IDs can't smuggle in another path
   assert.ok((await call(key, 'create_account', { project_id: p.id, platform: 'myspace', name: 'x', url: 'https://x.y' })).isError);

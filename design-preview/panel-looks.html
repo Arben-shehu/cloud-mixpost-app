@@ -1,7 +1,7 @@
 <title>Square Marketing Looks</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: page chrome (title, look switcher, notes) above one live Overview mock; each look is a token block scoped to .mock[data-look]. */
 :root{
@@ -30,7 +30,15 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px
 .sw-night{background:radial-gradient(circle at 25% 75%,#1fb5c8 0,transparent 55%),radial-gradient(circle at 80% 25%,#7a5cff 0,transparent 55%),#0b0d18}
 .sw-bento{background:conic-gradient(#b9f0d4 0 25%,#d9cdfc 0 50%,#ffd2b8 0 75%,#bfe3ff 0)}
 .sw-clean{background:linear-gradient(135deg,#7cc1d6,#c3b5f4) top/100% 8px no-repeat,#fff;border-radius:0}
-.note{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+.note{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr);gap:12px}
+.spec{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+.spec b{font-size:30px;line-height:1.1}
+.spec span{font-size:13px;color:var(--fg-2)}
+.glabel{margin:6px 0 -8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-2);font-weight:600}
+.sw-rose{background:radial-gradient(circle at 20% 25%,#ffb3d4,transparent 60%),radial-gradient(circle at 85% 20%,#ffd2b8,transparent 55%),radial-gradient(circle at 75% 85%,#dcc0ff,transparent 60%),#fdeef5}
+.sw-bubble{background:linear-gradient(90deg,#cf1670 0 38%,#fff3f8 38%)}
+.sw-mag{background:#fffafb;display:grid;place-items:center;font:italic 600 22px/1 Fraunces,Georgia,serif;color:#a3124f}
+.sw-plum{background:radial-gradient(circle at 80% 20%,#ff4f9a,transparent 55%),radial-gradient(circle at 20% 85%,#8c46ff,transparent 55%),#150a14}
 .note>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
 .note h2{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-2);font-weight:600}
 .note p{margin:0;font-size:14px}
@@ -51,10 +59,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px
   --primary:#111114; --primary-fg:#fff; --outline-bg:#fff;
   --accent:linear-gradient(135deg,#7cc1d6,#c3b5f4);
   --late:#b3261e; --late-bg:#fdeeed; --soon:#7a5200; --soon-bg:#fff5db; --good:#006c10; --good-bg:#e8f5ea;
-  --r:0px; --r-sm:0px; --blur:0px; --shadow:none; --num:"Space Grotesk",Inter,sans-serif; --title:Inter,sans-serif;
+  --r:0px; --r-sm:0px; --blur:0px; --shadow:none; --num:"Space Grotesk",Inter,sans-serif; --title:Inter,sans-serif; --body:Inter,ui-sans-serif,system-ui,sans-serif;
   container-type:inline-size;
   position:relative; display:grid; grid-template-columns:236px minmax(0,1fr); height:740px; overflow:hidden;
-  background:var(--ground); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,sans-serif; font-size:15px; line-height:22px;
+  background:var(--ground); color:var(--ink); font-family:var(--body); font-size:15px; line-height:22px;
   transition:background .3s;
 }
 .mock a{color:inherit;text-decoration:none}
@@ -88,7 +96,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px
 
 .mock .col{display:flex;flex-direction:column;min-width:0;min-height:0}
 .mock .topbar{flex:none;height:56px;display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--topbar-bg);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
-.mock .topbar-title{font-size:17px;font-weight:600}
+.mock .topbar-title{font-family:var(--title);font-size:17px;font-weight:600}
 .mock .search{margin-left:auto;display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;width:min(260px,30cqw);border:1px solid var(--line-2);border-radius:var(--r-sm);color:var(--faint);font-size:13.5px;background:var(--outline-bg)}
 .mock .search .ic{width:16px;height:16px}
 .mock .avatar{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#111114;font-size:12px;font-weight:700;letter-spacing:.02em}
@@ -217,6 +225,103 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px
 .mock[data-look="clean"] .stat::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent)}
 .mock[data-look="clean"] .stat.is-late::before{background:var(--late)}
 
+/* ===================== LOOK 5: Rozë Xham (pink frosted glass) ===================== */
+.mock[data-look="rose"]{
+  --ink:#2a1420; --ink-2:#4a2a3a; --muted:#7a5468; --faint:#957185;
+  --line:rgba(255,255,255,.7); --line-2:rgba(160,60,110,.18); --hover:rgba(255,255,255,.55); --active:rgba(255,255,255,.9);
+  --ground:radial-gradient(900px 560px at 6% 8%,#ffbfdb 0,transparent 60%),radial-gradient(700px 480px at 92% 0%,#ffd8c4 0,transparent 60%),radial-gradient(800px 600px at 88% 96%,#e2c6ff 0,transparent 60%),radial-gradient(600px 460px at 12% 98%,#ffe0ee 0,transparent 60%),#fdeef5;
+  --surface:rgba(255,255,255,.56); --chrome:rgba(255,255,255,.46); --topbar-bg:rgba(255,255,255,.3); --outline-bg:rgba(255,255,255,.66);
+  --primary:linear-gradient(135deg,#db2f7a,#a8246f); --primary-fg:#fff;
+  --accent:linear-gradient(135deg,#ff9cc6,#c9a6ff);
+  --late:#a3171f; --late-bg:rgba(255,224,214,.92); --soon:#7a4d00; --soon-bg:rgba(255,238,196,.92); --good:#0b6b3a;
+  --r:22px; --r-sm:12px; --blur:22px; --shadow:0 12px 30px -14px rgba(168,36,111,.28),inset 0 1px 0 rgba(255,255,255,.85);
+  --body:"Plus Jakarta Sans",Inter,sans-serif; --num:"Plus Jakarta Sans",Inter,sans-serif; --title:"Plus Jakarta Sans",Inter,sans-serif;
+}
+.mock[data-look="rose"] .drawer,.mock[data-look="plum"] .drawer{margin:12px 0 12px 12px;border:1px solid var(--line);border-radius:var(--r)}
+.mock[data-look="rose"] .topbar,.mock[data-look="plum"] .topbar{border-bottom:0}
+.mock[data-look="rose"] .page-title{font-weight:800;letter-spacing:-.02em}
+.mock[data-look="rose"] .stat-value{font-weight:800}
+.mock[data-look="rose"] .card-head h3{font-weight:700}
+.mock[data-look="rose"] .nav-item.is-active{box-shadow:0 4px 14px -6px rgba(168,36,111,.35);font-weight:700}
+.mock[data-look="rose"] .nav-item.is-active .ic{color:#db2f7a}
+.mock[data-look="rose"] .card-head{border-bottom-color:rgba(160,60,110,.12)}
+.mock[data-look="rose"] .rows li{border-top-color:rgba(160,60,110,.10)}
+
+/* ===================== LOOK 6: Bubblegum (solid hot-pink menu) ===================== */
+.mock[data-look="bubble"]{
+  --ink:#1f1020; --ink-2:#3d2a3e; --muted:#6e5670; --faint:#8a7090;
+  --line:#f6d3e3; --line-2:#efbfd6; --hover:#ffe4f0; --active:#fff;
+  --ground:#fff3f8; --surface:#fff; --chrome:#cf1670; --topbar-bg:#fff3f8; --outline-bg:#fff;
+  --primary:#1f1020; --primary-fg:#fff; --accent:#ff7ab3;
+  --late:#a3171f; --late-bg:#ffe1dc; --soon:#7a4d00; --soon-bg:#ffefc2; --good:#0b6b3a;
+  --r:20px; --r-sm:999px;
+  --body:"DM Sans",Inter,sans-serif; --num:Unbounded,"DM Sans",sans-serif; --title:Unbounded,"DM Sans",sans-serif;
+}
+.mock[data-look="bubble"] .drawer{color:#fff;border:0}
+.mock[data-look="bubble"] .drawer-head,.mock[data-look="bubble"] .drawer-foot{border-color:rgba(255,255,255,.25)}
+.mock[data-look="bubble"] .tile{background:#fff}
+.mock[data-look="bubble"] .tile i{background:#cf1670}
+.mock[data-look="bubble"] .switcher-btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff}
+.mock[data-look="bubble"] .switcher-btn .ic{color:#fff}
+.mock[data-look="bubble"] .drawer .btn-primary{background:#fff;color:#a8125c;font-weight:700}
+.mock[data-look="bubble"] .nav-label{color:rgba(255,255,255,.75)}
+.mock[data-look="bubble"] .drawer .nav-item,.mock[data-look="bubble"] .drawer .nav-item .ic{color:#fff}
+.mock[data-look="bubble"] .drawer .nav-item:hover{background:rgba(255,255,255,.16)}
+.mock[data-look="bubble"] .drawer .nav-item.is-active{background:#fff;color:#a8125c;box-shadow:none;font-weight:700}
+.mock[data-look="bubble"] .drawer .nav-item.is-active .ic{color:#a8125c}
+.mock[data-look="bubble"] .topbar{border:0}
+.mock[data-look="bubble"] .topbar-title{font-size:16px;font-weight:700}
+.mock[data-look="bubble"] .avatar{color:#1f1020}
+.mock[data-look="bubble"] .glass{border:1px solid var(--line)}
+.mock[data-look="bubble"] .page-title{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.mock[data-look="bubble"] .stat-value{font-size:34px;line-height:40px;font-weight:700}
+.mock[data-look="bubble"] .stat:hover{border-color:#cf1670;filter:none}
+.mock[data-look="bubble"] .stat.is-late{background:#fff0ee;border-color:#f6c6bf}
+.mock[data-look="bubble"] .card-head h3{font-size:14px;font-weight:700}
+.mock[data-look="bubble"] .pbadge{border:0;background:#ffe4f0;color:#a8125c}
+.mock[data-look="bubble"] .btn-primary:hover{filter:none;background:#cf1670}
+
+/* ===================== LOOK 7: Revistë (editorial type, raspberry) ===================== */
+.mock[data-look="mag"]{
+  --ink:#1d1418; --ink-2:#3b2c33; --muted:#6f5a63; --faint:#8f7883;
+  --line:#f0dfe5; --line-2:#e3c9d2; --hover:#fcf0f4; --active:#fbe6ee;
+  --ground:#fffafb; --surface:#fff; --chrome:#fffafb; --topbar-bg:#fffafb; --outline-bg:#fff;
+  --primary:#a3124f; --primary-fg:#fff; --accent:linear-gradient(135deg,#f7a8c4,#f0c3d4);
+  --late:#b3261e; --late-bg:#fdeeed; --soon:#7a4d00; --soon-bg:#fff3d2; --good:#0b6b3a;
+  --r:4px; --r-sm:4px;
+  --body:"DM Sans",Inter,sans-serif; --num:Fraunces,Georgia,serif; --title:Fraunces,Georgia,serif;
+}
+.mock[data-look="mag"] .topbar-title{font-style:italic;font-size:21px;font-weight:500}
+.mock[data-look="mag"] .page-title{font-style:italic;font-size:34px;line-height:40px;font-weight:500;letter-spacing:-.02em}
+.mock[data-look="mag"] .stat-label{text-transform:uppercase;letter-spacing:.08em;font-size:11px;line-height:16px;font-weight:700}
+.mock[data-look="mag"] .stat-value{font-size:48px;line-height:52px;font-weight:500;letter-spacing:-.03em}
+.mock[data-look="mag"] .stat{border-top:2px solid var(--ink)}
+.mock[data-look="mag"] .stat.is-late{border-top-color:var(--late)}
+.mock[data-look="mag"] .card-head h3{font-family:var(--title);font-style:italic;font-size:20px;font-weight:500}
+.mock[data-look="mag"] .nav-item.is-active{background:transparent;color:#a3124f;box-shadow:inset 2px 0 0 #a3124f;font-weight:700}
+.mock[data-look="mag"] .nav-item.is-active .ic{color:#a3124f}
+.mock[data-look="mag"] .nav-label{font-family:var(--title);font-style:italic;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:var(--muted)}
+.mock[data-look="mag"] .link{color:#a3124f;text-decoration-color:#e3a3bd}
+.mock[data-look="mag"] .pbadge{border-color:var(--ink);color:var(--ink)}
+
+/* ===================== LOOK 8: Kumbull Natë (plum dark, pink neon) ===================== */
+.mock[data-look="plum"]{
+  --ink:#fbeef5; --ink-2:#e8d0dd; --muted:#bc9bb0; --faint:#977a8e;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.17); --hover:rgba(255,255,255,.06); --active:rgba(255,122,184,.14);
+  --ground:radial-gradient(900px 600px at 100% 0%,rgba(255,79,154,.36) 0,transparent 60%),radial-gradient(800px 560px at 0% 100%,rgba(140,70,255,.32) 0,transparent 60%),radial-gradient(520px 380px at 55% 65%,rgba(255,160,120,.13) 0,transparent 60%),#150a14;
+  --surface:rgba(42,18,40,.55); --chrome:rgba(32,14,30,.62); --topbar-bg:transparent; --outline-bg:rgba(255,255,255,.04);
+  --primary:linear-gradient(135deg,#ff7ab8,#ffb38a); --primary-fg:#2a0f1f; --accent:linear-gradient(135deg,#ff7ab8,#ffb38a);
+  --late:#ff7a7a; --late-bg:rgba(255,80,80,.18); --soon:#ffd27a; --soon-bg:rgba(255,200,90,.14); --good:#6ee7a8;
+  --r:18px; --r-sm:10px; --blur:24px; --shadow:0 20px 40px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+  --body:Outfit,Inter,sans-serif; --num:Outfit,Inter,sans-serif; --title:Outfit,Inter,sans-serif;
+}
+.mock[data-look="plum"] .tile i{background:#2a0f1f}
+.mock[data-look="plum"] .nav-item.is-active{box-shadow:inset 0 0 0 1px rgba(255,122,184,.4)}
+.mock[data-look="plum"] .nav-item.is-active .ic{color:#ff7ab8}
+.mock[data-look="plum"] .stat-value{background:linear-gradient(135deg,#fff,#ffc2dd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mock[data-look="plum"] .stat.is-late .stat-value{background:none;color:var(--late)}
+.mock[data-look="plum"] .btn-primary{font-weight:600}
+
 @media (prefers-reduced-motion:reduce){.mock,.pick{transition:none}}
 </style>
 
@@ -224,12 +329,20 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px
   <header class="hd">
     <div>
       <h1>Si mund të duket Square Marketing</h1>
-      <p>Katër pamje për të njëjtin ekran, Përmbledhjen e projektit. Zgjidh një pamje sipër dhe kaloje miun mbi rreshta e butona. Të dhënat janë shembuj.</p>
+      <p>Tetë pamje për të njëjtin ekran, Përmbledhjen e projektit: katër të reja rozë, secila me fontin e vet, dhe katër nga raundi i parë. Zgjidh një pamje sipër dhe kaloje miun mbi rreshta e butona. Të dhënat janë shembuj.</p>
     </div>
   </header>
 
-  <div class="picker" role="group" aria-label="Zgjidh pamjen">
-    <button class="pick" type="button" data-look="aurora" aria-pressed="true"><i class="sw sw-aurora"></i><div><b>Akull</b><span>Xham i ngrirë mbi gradient të butë</span></div></button>
+  <p class="glabel">Raundi 2 · rozë</p>
+  <div class="picker" role="group" aria-label="Pamjet rozë">
+    <button class="pick" type="button" data-look="rose" aria-pressed="false"><i class="sw sw-rose"></i><div><b>Rozë Xham</b><span>Xham mbi rozë, pjeshkë e lejla</span></div></button>
+    <button class="pick" type="button" data-look="bubble" aria-pressed="false"><i class="sw sw-bubble"></i><div><b>Bubblegum</b><span>Menu rozë e fortë, numra me font të trashë</span></div></button>
+    <button class="pick" type="button" data-look="mag" aria-pressed="false"><i class="sw sw-mag">Aa</i><div><b>Revistë</b><span>Tipografi editoriale, mjedër e bardhë</span></div></button>
+    <button class="pick" type="button" data-look="plum" aria-pressed="false"><i class="sw sw-plum"></i><div><b>Kumbull Natë</b><span>Vjollcë e errët me neon rozë</span></div></button>
+  </div>
+  <p class="glabel">Raundi 1</p>
+  <div class="picker" role="group" aria-label="Pamjet e para">
+    <button class="pick" type="button" data-look="aurora" aria-pressed="false"><i class="sw sw-aurora"></i><div><b>Akull</b><span>Xham i ngrirë mbi gradient të butë</span></div></button>
     <button class="pick" type="button" data-look="night" aria-pressed="false"><i class="sw sw-night"></i><div><b>Natë</b><span>Xham i errët me dritë neoni</span></div></button>
     <button class="pick" type="button" data-look="bento" aria-pressed="false"><i class="sw sw-bento"></i><div><b>Bento Pop</b><span>Ngjyra pastel të plota, numra të mëdhenj</span></div></button>
     <button class="pick" type="button" data-look="clean" aria-pressed="false"><i class="sw sw-clean"></i><div><b>Square Clean+</b><span>Brendi i sotëm, i rregulluar</span></div></button>
@@ -238,11 +351,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px
   <div class="note" aria-live="polite">
     <div><h2>Për kë</h2><p id="n-why"></p></div>
     <div><h2>Lexueshmëria gjithë ditën</h2><div class="meter" id="n-read"></div></div>
+    <div><h2>Fonti</h2><div class="spec"><b id="n-spec">Aa 34</b></div><p class="src" id="n-font"></p></div>
     <div><h2>Sa punë për ta futur</h2><div class="meter" id="n-cost"></div><p class="src" id="n-costt" style="margin-top:6px"></p></div>
   </div>
 
   <div class="frame-wrap">
-    <div class="mock" id="mock" data-look="aurora"></div>
+    <div class="mock" id="mock" data-look="rose"></div>
   </div>
 
   <p class="src">Frymëzim nga GitHub: <a href="https://github.com/nesdesignco/Glassmorphism-Admin-Panel-UI">Glassmorphism-Admin-Panel-UI</a> (blur dhe opacitet të rregullueshëm), <a href="https://github.com/NafisRayan/Social-Media-Dashboard">Social-Media-Dashboard</a> (xham me gradient për rrjete sociale), <a href="https://github.com/satnaing/shadcn-admin">shadcn-admin</a> dhe <a href="https://github.com/tremorlabs/tremor">Tremor</a> (pastërtia e kartave dhe numrave).</p>
@@ -318,15 +432,19 @@ document.getElementById('mock').innerHTML = `
 document.querySelectorAll('.mock a, .mock button').forEach(el => el.addEventListener('click', e => e.preventDefault()));
 
 const INFO = {
-  aurora: { why: 'Ndihet e lehtë dhe e freskët, si një aplikacion i ri. Ngjyrat e brendit Square (blu e qetë dhe lejla) mbeten në sfond. Rekomandimi im për përdorim të përditshëm.', read: 4, cost: 2, costT: 'Vetëm CSS: tokena + blur. Markup-u mbetet i njëjtë.' },
-  night: { why: 'Për punën në mbrëmje ose kur do pamje “premium”. Shumë bie në sy, por gjithë ditën lodh më shumë se pamjet e çelura.', read: 3, cost: 2, costT: 'Vetëm CSS, plus ngjyra të reja për gjendjet (vonë, sot).' },
-  bento: { why: 'Lozonjare dhe me energji, numrat duken nga larg. I përshtatet ekipit të marketingut që punon me ngjyra çdo ditë.', read: 5, cost: 3, costT: 'CSS + një font i ri për titujt dhe numrat.' },
-  clean: { why: 'Brendi i sotëm (katror, bardh e zi) me gradientin Square në detaje. Opsioni më i sigurt, ndryshimi më i vogël.', read: 5, cost: 1, costT: 'Disa rreshta CSS mbi app.css-in e sotëm.' },
+  rose: { why: 'E butë dhe femërore pa qenë “sheqer”. Xhami e mban të lehtë, rozëja e fortë del vetëm te butonat. Rekomandimi im nga rozët.', read: 4, cost: 2, costT: 'CSS + fonti Plus Jakarta Sans.', font: 'Plus Jakarta Sans: e rrumbullakët, miqësore, shumë e lexueshme në madhësi të vogla.', ff: '"Plus Jakarta Sans",sans-serif', fw: 800, fs: 'normal' },
+  bubble: { why: 'Me karakter dhe me energji, si një brand i ri në Instagram. Menuja rozë e plotë e bën app-in “të sajin” që në sekondën e parë.', read: 4, cost: 3, costT: 'CSS + 2 fonte (Unbounded, DM Sans) + menu me ngjyrë.', font: 'Unbounded për titujt dhe numrat (i gjerë, bold), DM Sans për tekstin.', ff: 'Unbounded,sans-serif', fw: 700, fs: 'normal' },
+  mag: { why: 'Si një revistë mode: tituj italikë, numra elegantë, shumë ajër. Për dikë që i do fontet e bukura. Më pak “app”, më shumë “stil”.', read: 4, cost: 3, costT: 'CSS + 2 fonte (Fraunces, DM Sans).', font: 'Fraunces italik për titujt dhe numrat, DM Sans për tekstin.', ff: 'Fraunces,Georgia,serif', fw: 500, fs: 'italic' },
+  plum: { why: 'Varianti i errët i rozës: kumbull e thellë me neon rozë-pjeshkë. Bukur në mbrëmje, por si Nata, lodh më shumë gjithë ditën.', read: 3, cost: 2, costT: 'CSS + fonti Outfit.', font: 'Outfit: gjeometrik dhe modern, i pastër në ekran të errët.', ff: 'Outfit,sans-serif', fw: 600, fs: 'normal' },
+  aurora: { why: 'Ndihet e lehtë dhe e freskët, si një aplikacion i ri. Ngjyrat e brendit Square (blu e qetë dhe lejla) mbeten në sfond. Rekomandimi im për përdorim të përditshëm.', read: 4, cost: 2, costT: 'Vetëm CSS: tokena + blur. Markup-u mbetet i njëjtë.', font: 'Inter për tekstin, Space Grotesk për numrat.', ff: '"Space Grotesk",sans-serif', fw: 600, fs: 'normal' },
+  night: { why: 'Për punën në mbrëmje ose kur do pamje “premium”. Shumë bie në sy, por gjithë ditën lodh më shumë se pamjet e çelura.', read: 3, cost: 2, costT: 'Vetëm CSS, plus ngjyra të reja për gjendjet (vonë, sot).', font: 'Inter për tekstin, Space Grotesk për numrat.', ff: '"Space Grotesk",sans-serif', fw: 600, fs: 'normal' },
+  bento: { why: 'Lozonjare dhe me energji, numrat duken nga larg. I përshtatet ekipit të marketingut që punon me ngjyra çdo ditë.', read: 5, cost: 3, costT: 'CSS + një font i ri për titujt dhe numrat.', font: 'Inter për tekstin, Bricolage Grotesque për titujt dhe numrat.', ff: '"Bricolage Grotesque",sans-serif', fw: 800, fs: 'normal' },
+  clean: { why: 'Brendi i sotëm (katror, bardh e zi) me gradientin Square në detaje. Opsioni më i sigurt, ndryshimi më i vogël.', read: 5, cost: 1, costT: 'Disa rreshta CSS mbi app.css-in e sotëm.', font: 'Inter (fonti i sotëm i app-it), Space Grotesk për numrat.', ff: '"Space Grotesk",sans-serif', fw: 600, fs: 'normal' },
 };
 const meter = (el, n) => { el.innerHTML = Array.from({ length: 5 }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join(''); el.setAttribute('aria-label', `${n} nga 5`); };
 const LOOKS = Object.keys(INFO);
 function setLook(k) {
-  if (!LOOKS.includes(k)) k = 'aurora';
+  if (!LOOKS.includes(k)) k = 'rose';
   document.getElementById('mock').dataset.look = k;
   document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === k)));
   const d = INFO[k];
@@ -334,6 +452,8 @@ function setLook(k) {
   meter(document.getElementById('n-read'), d.read);
   meter(document.getElementById('n-cost'), d.cost);
   document.getElementById('n-costt').textContent = d.costT;
+  document.getElementById('n-font').textContent = d.font;
+  Object.assign(document.getElementById('n-spec').style, { fontFamily: d.ff, fontWeight: d.fw, fontStyle: d.fs });
 }
 document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.look); setLook(b.dataset.look); }));
 addEventListener('hashchange', () => setLook(location.hash.slice(1)));

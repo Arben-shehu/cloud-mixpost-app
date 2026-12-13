@@ -14,6 +14,7 @@ export const PLATFORMS = ['facebook', 'instagram', 'linkedin', 'tiktok', 'x', 'y
 const MEDIA_TYPES = {
   'image/png': '.png', 'image/jpeg': '.jpg', 'image/gif': '.gif', 'image/webp': '.webp', 'image/avif': '.avif',
   'video/mp4': '.mp4', 'video/webm': '.webm', 'video/quicktime': '.mov',
+  'application/pdf': '.pdf',
 };
 const BRAND_FIELDS = ['business_name', 'mission', 'audience', 'tone', 'personality', 'hashtags', 'avoid', 'notes'];
 
@@ -274,7 +275,20 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     ORDER BY t.due_date IS NULL, t.due_date, t.id LIMIT 50`).all(c.user.id, c.user.role));
 
   // ---------- project items: tasks, posts, accounts, templates, metrics ----------
+  // The task a post was made for, which must be in the same project.
+  const taskOf = (v, pid) => {
+    const id = V.id(v, 'Task');
+    if (id && !db.prepare('SELECT 1 FROM tasks WHERE id = ? AND project_id = ?').get(id, pid)) throw bad('That task is not part of this project.');
+    return id;
+  };
   const mediaIdsOf = (pid) => new Set(db.prepare('SELECT id FROM media WHERE project_id = ?').all(pid).map((r) => r.id));
+  // Files from the project's media library, kept in the order given (a post's carousel order).
+  const cleanMedia = (v, pid) => {
+    const ids = Array.isArray(v) ? [...new Set(v.map(Number))] : [];
+    const files = mediaIdsOf(pid);
+    if (ids.some((id) => !files.has(id))) throw bad('One of the chosen files is not in this project\'s media library.');
+    return JSON.stringify(ids);
+  };
   const accountIdsOf = (pid) => new Set(db.prepare('SELECT id FROM accounts WHERE project_id = ?').all(pid).map((r) => r.id));
   const ENTITIES = {
     tasks: {
@@ -293,9 +307,10 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
           priority: V.oneOf(s.priority, 'Priority', ['low', 'normal', 'high'], 'normal'),
           assignee_id: assignee,
           due_date: V.date(s.due_date, 'Due date'),
+          media_ids: cleanMedia(s.media_ids, pid),
         };
       },
-      out: (r) => r,
+      out: (r) => ({ ...r, media_ids: JSON.parse(r.media_ids || '[]') }),
     },
     posts: {
       order: 'COALESCE(scheduled_at, created_at) DESC',
@@ -306,17 +321,14 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
         const ids = Array.isArray(s.account_ids) ? [...new Set(s.account_ids.map(Number))] : [];
         const own = accountIdsOf(pid);
         if (ids.some((id) => !own.has(id))) throw bad('One of the chosen accounts is not part of this project.');
-        // Kept in the order given: the order of the photos in a carousel.
-        const media = Array.isArray(s.media_ids) ? [...new Set(s.media_ids.map(Number))] : [];
-        const files = mediaIdsOf(pid);
-        if (media.some((id) => !files.has(id))) throw bad('One of the chosen files is not in this project\'s media library.');
         return {
           body: V.str(s.body, 'Post text', { required: true, max: 10000 }),
           status,
           scheduled_at: scheduled,
           published_url: V.url(s.published_url, 'Link to the live post'),
           account_ids: JSON.stringify(ids),
-          media_ids: JSON.stringify(media),
+          media_ids: cleanMedia(s.media_ids, pid),
+          task_id: taskOf(s.task_id, pid),
         };
       },
       out: (r) => ({ ...r, account_ids: JSON.parse(r.account_ids || '[]'), media_ids: JSON.parse(r.media_ids || '[]') }),
@@ -410,7 +422,8 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
   }
 
   // ---------- media ----------
-  const mediaOut = (m) => ({ id: m.id, name: m.name, mime: m.mime, size: m.size, uploaded_by: m.uploaded_by, created_at: m.created_at, url: `/files/${m.id}` });
+  const mediaOut = (m) => ({ id: m.id, name: m.name, mime: m.mime, size: m.size, category: m.category, uploaded_by: m.uploaded_by, created_at: m.created_at, url: `/files/${m.id}` });
+  const cleanCategory = (v) => V.str(v, 'Category', { max: 60 }).replace(/\s+/g, ' ');
 
   route('GET', '/api/projects/:pid/media', (c) => {
     const p = getProject(c.params.pid, c.user);
@@ -421,11 +434,13 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     const p = getProject(c.params.pid, c.user);
     const mime = (c.req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
     const ext = MEDIA_TYPES[mime];
-    if (!ext) throw bad('Only images (PNG, JPG, GIF, WebP, AVIF) and videos (MP4, WebM, MOV) can be uploaded.', 415);
+    if (!ext) throw bad('Only images (PNG, JPG, GIF, WebP, AVIF), videos (MP4, WebM, MOV) and PDFs can be uploaded.', 415);
     if (Number(c.req.headers['content-length']) > maxUpload) throw bad(`Files can be at most ${Math.round(maxUpload / 1048576)} MB.`, 413);
     let name = 'upload';
     try { name = decodeURIComponent(String(c.req.headers['x-file-name'] || '')) || name; } catch { /* keep default */ }
     name = name.replace(/[\u0000-\u001f\\/]/g, '').trim().slice(0, 200) || `upload${ext}`;
+    let category = '';
+    try { category = cleanCategory(decodeURIComponent(String(c.req.headers['x-category'] || ''))); } catch (e) { if (e instanceof HttpError) throw e; }
     const stored = randomBytes(16).toString('hex') + ext;
     const tmp = join(uploadsDir, `${stored}.part`);
     let size = 0;
@@ -446,10 +461,21 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
       throw bad('That file is empty.');
     }
     await rename(tmp, join(uploadsDir, stored));
-    const id = db.prepare('INSERT INTO media (project_id, name, mime, size, stored_name, uploaded_by) VALUES (?, ?, ?, ?, ?, ?)')
-      .run(p.id, name, mime, size, stored, c.user.id).lastInsertRowid;
+    const id = db.prepare('INSERT INTO media (project_id, name, mime, size, stored_name, category, uploaded_by) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .run(p.id, name, mime, size, stored, category, c.user.id).lastInsertRowid;
     return mediaOut(db.prepare('SELECT * FROM media WHERE id = ?').get(id));
   }, { rawBody: true });
+
+  // Rename a file or move it to another category (an empty category means "no category").
+  route('PATCH', '/api/projects/:pid/media/:id', (c) => {
+    const p = getProject(c.params.pid, c.user);
+    const m = db.prepare('SELECT * FROM media WHERE id = ? AND project_id = ?').get(Number(c.params.id) || 0, p.id);
+    if (!m) throw notFound('File');
+    const name = c.body.name === undefined ? m.name : V.str(c.body.name, 'File name', { required: true, max: 200 }).replace(/[\u0000-\u001f\\/]/g, '');
+    const category = c.body.category === undefined ? m.category : cleanCategory(c.body.category);
+    db.prepare('UPDATE media SET name = ?, category = ? WHERE id = ?').run(name, category, m.id);
+    return mediaOut(db.prepare('SELECT * FROM media WHERE id = ?').get(m.id));
+  });
 
   route('DELETE', '/api/projects/:pid/media/:id', async (c) => {
     const p = getProject(c.params.pid, c.user);
@@ -457,10 +483,12 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     if (!m) throw notFound('File');
     tx(db, () => {
       db.prepare('DELETE FROM media WHERE id = ?').run(m.id);
-      // Take the file out of the posts that used it, so those posts stay valid.
-      const used = db.prepare('SELECT p.id, p.media_ids FROM posts p WHERE p.project_id = ? AND EXISTS (SELECT 1 FROM json_each(p.media_ids) WHERE value = ?)').all(p.id, m.id);
-      const set = db.prepare('UPDATE posts SET media_ids = ? WHERE id = ?');
-      for (const u of used) set.run(JSON.stringify(JSON.parse(u.media_ids).filter((id) => id !== m.id)), u.id);
+      // Take the file out of the posts and tasks that used it, so they stay valid.
+      for (const table of ['posts', 'tasks']) {
+        const used = db.prepare(`SELECT x.id, x.media_ids FROM ${table} x WHERE x.project_id = ? AND EXISTS (SELECT 1 FROM json_each(x.media_ids) WHERE value = ?)`).all(p.id, m.id);
+        const set = db.prepare(`UPDATE ${table} SET media_ids = ? WHERE id = ?`);
+        for (const u of used) set.run(JSON.stringify(JSON.parse(u.media_ids).filter((id) => id !== m.id)), u.id);
+      }
     });
     await unlink(join(uploadsDir, m.stored_name)).catch(() => {});
     return { ok: true };

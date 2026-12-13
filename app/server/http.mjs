@@ -69,7 +69,8 @@ export function parseCookies(header = '') {
 }
 
 // Serve a file from root, refusing anything that resolves outside it. Returns false when there is no such file.
-export async function serveStatic(req, res, root, urlPath, { cache = 'no-cache' } = {}) {
+// no-store, not no-cache: Cloudflare in front rewrites no-cache to a 4-hour browser cache, which mixes old and new scripts after a deploy.
+export async function serveStatic(req, res, root, urlPath, { cache = 'no-store' } = {}) {
   let rel;
   try { rel = decodeURIComponent(urlPath); } catch { return false; }
   const file = resolve(join(root, rel));
@@ -94,7 +95,9 @@ export async function serveUpload(req, res, file, { mime, name, size }) {
   const base = {
     ...SECURITY_HEADERS,
     'Content-Type': mime,
-    'Content-Security-Policy': 'sandbox; default-src none',
+    // Sandboxed so an upload can never run as the site. Chrome refuses to show a PDF in a sandboxed page, so PDFs
+    // get a strict policy without it; the PDF viewer runs apart from the site's pages anyway.
+    'Content-Security-Policy': mime === 'application/pdf' ? "default-src 'none'; object-src 'self'; frame-ancestors 'none'" : 'sandbox; default-src none',
     'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(name)}`,
     'Cache-Control': 'private, max-age=3600',
     'Accept-Ranges': 'bytes',

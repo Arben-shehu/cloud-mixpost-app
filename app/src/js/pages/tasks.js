@@ -1,5 +1,7 @@
 // Task board for a project: To do / In progress / Done, with assignees, due dates and priority.
 import { $, $$, api, dueLabel, fmtDate, formDialog, html, icon, initials, setHtml, t, toast } from '../lib.js';
+import { mediaField } from './media.js';
+import { POST_STATUS, openPostDialog } from './posts.js';
 
 export const STATUSES = [['todo', 'To do'], ['doing', 'In progress'], ['done', 'Done']];
 const PRIORITIES = [['normal', 'Normal'], ['high', 'High'], ['low', 'Low']];
@@ -20,17 +22,46 @@ function taskFields(ctx, task) {
 }
 
 // Resolves with the saved task, { deleted: true }, or null when cancelled.
-export function openTaskDialog(ctx, task = null, defaults = {}) {
+export async function openTaskDialog(ctx, task = null, defaults = {}) {
   const base = `/projects/${ctx.pid}/tasks`;
+  const [media, allPosts] = await Promise.all([api(`/projects/${ctx.pid}/media`), task ? api(`/projects/${ctx.pid}/posts`) : []]);
+  const files = mediaField(ctx, media, task?.media_ids || [], { label: t('Photos and files'), doneLabel: t('Attach') });
+  let posts = allPosts.filter((p) => p.task_id === task?.id);
   return formDialog({
     title: task ? t('Edit task') : t('New task'),
     fields: taskFields(ctx, task),
     values: task || { status: 'todo', priority: 'normal', assignee_id: '', ...defaults },
     submit: task ? t('Save') : t('Add task'),
-    extra: task ? html`<p class="meta-line">${t('Added by {name} on {date}', { name: ctx.userName(task.created_by) || t('someone'), date: fmtDate(task.created_at, { year: true }) })}</p>` : '',
+    extra: html`${files.markup}
+      ${task ? html`<div class="field task-posts">
+        <span class="f-label">${t('Posts for this task')}</span>
+        <div class="tp-list" data-task-posts></div>
+        <button class="btn btn-outline btn-sm" type="button" data-task-post>${icon.plus}${t('Make a post from this task')}</button>
+      </div>` : html`<p class="f-hint">${t('After saving, open the task again to make a post from it with these files.')}</p>`}
+      ${task ? html`<p class="meta-line">${t('Added by {name} on {date}', { name: ctx.userName(task.created_by) || t('someone'), date: fmtDate(task.created_at, { year: true }) })}</p>` : ''}`,
+    onOpen: (d) => {
+      files.wire(d);
+      if (!task) return;
+      const list = $('[data-task-posts]', d);
+      const draw = () => setHtml(list, posts.length ? html`${posts.map((p) => html`
+        <button class="tp-row" type="button" data-open-post="${p.id}"><span class="tp-body">${p.body}</span><span class="pill pill-${p.status}">${t(POST_STATUS[p.status])}</span></button>`)}`
+        : html`<p class="f-hint">${t('No posts yet. The post starts with this task’s files; pick the platforms and a template there.')}</p>`);
+      draw();
+      d.addEventListener('click', async (e) => {
+        const open = e.target.closest('[data-open-post]');
+        const make = e.target.closest('[data-task-post]');
+        if (!open && !make) return;
+        const before = open ? posts.find((p) => p.id === Number(open.dataset.openPost)) : null;
+        const res = await openPostDialog(ctx, before, { task_id: task.id, media_ids: files.ids() });
+        if (!res) return;
+        posts = res.deleted ? posts.filter((p) => p.id !== before.id) : before ? posts.map((p) => (p.id === before.id ? res : p)) : [...posts, res];
+        toast(res.deleted ? t('Post deleted.') : t('Post saved.'));
+        draw();
+      });
+    },
     onSubmit: (v) => api(task ? `${base}/${task.id}` : base, {
       method: task ? 'PATCH' : 'POST',
-      body: { ...v, assignee_id: v.assignee_id || null, due_date: v.due_date || null },
+      body: { ...v, assignee_id: v.assignee_id || null, due_date: v.due_date || null, media_ids: files.ids() },
     }),
     onDelete: task ? () => api(`${base}/${task.id}`, { method: 'DELETE' }).then(() => ({ deleted: true })) : null,
     deleteLabel: t('Delete task'),
@@ -79,6 +110,7 @@ export async function render(main, ctx) {
           ${task.priority === 'high' ? html`<span class="prio">${icon.flag}${t('High')}</span>` : task.priority === 'low' ? html`<span class="prio is-low">${t('Low')}</span>` : ''}
           ${due.text && task.due_date ? html`<span class="due ${due.cls}">${due.cls === 'is-late' ? icon.warn : icon.clock}${due.text}</span>` : ''}
           ${task.notes ? html`<span class="has-notes" title="${t('Has notes')}">${icon.posts}</span>` : ''}
+          ${task.media_ids.length ? html`<span class="has-notes has-files" title="${t('{n} attached files', { n: task.media_ids.length })}">${icon.media}${task.media_ids.length}</span>` : ''}
           <span class="grow"></span>
           ${name ? html`<span class="avatar sm" title="${name}">${initials(name)}</span>` : ''}
         </div>

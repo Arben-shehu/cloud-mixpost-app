@@ -13,6 +13,7 @@ const FIELDS = {
     priority: { type: 'string', enum: ['low', 'normal', 'high'] },
     assignee_id: { type: ['integer', 'null'], description: 'User ID from list_users' },
     due_date: { type: ['string', 'null'], description: 'YYYY-MM-DD' },
+    media_ids: { type: 'array', items: { type: 'integer' }, description: 'Attached photos/PDFs (IDs from list_media)' },
   },
   posts: {
     body: str('Post text'),
@@ -21,6 +22,7 @@ const FIELDS = {
     published_url: str('Link to the live post (set when published)'),
     account_ids: { type: 'array', items: { type: 'integer' }, description: "IDs from this project's accounts" },
     media_ids: { type: 'array', items: { type: 'integer' }, description: 'Photos/videos of this post, in carousel order (IDs from list_media)' },
+    task_id: { type: ['integer', 'null'], description: 'The task this post was made for (from list_tasks)' },
   },
   accounts: {
     platform: { type: 'string', enum: ['facebook', 'instagram', 'linkedin', 'tiktok', 'x', 'youtube', 'threads', 'pinterest', 'website', 'other'] },
@@ -91,6 +93,11 @@ const TOOLS = {
   },
   my_tasks: { description: 'Open tasks assigned to me across projects.', schema: obj({}), run: (call) => call('GET', '/api/my-tasks') },
   list_media: { description: "Project's media library (file links are relative to https://sm.square.al).", schema: obj(pid, ['project_id']), run: (call, a) => call('GET', `/api/projects/${a.project_id}/media`) },
+  update_media: {
+    description: 'Rename a media file or set its category (empty string = no category).',
+    schema: obj({ ...pid, media_id: int('Media ID'), name: str('File name'), category: str('Category, e.g. "Logos" or "Event 2026"') }, ['project_id', 'media_id']),
+    run: (call, { project_id, media_id, ...a }) => call('PATCH', `/api/projects/${project_id}/media/${media_id}`, a),
+  },
   delete_media: {
     description: 'Delete a media file.',
     schema: obj({ ...pid, media_id: int('Media ID') }, ['project_id', 'media_id']),

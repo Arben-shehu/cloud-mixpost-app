@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   priority    TEXT NOT NULL DEFAULT 'normal',
   assignee_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
   due_date    TEXT,
+  media_ids   TEXT NOT NULL DEFAULT '[]',
   created_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
   created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   updated_at  TEXT
@@ -65,6 +66,7 @@ CREATE TABLE IF NOT EXISTS posts (
   published_url TEXT NOT NULL DEFAULT '',
   account_ids   TEXT NOT NULL DEFAULT '[]',
   media_ids     TEXT NOT NULL DEFAULT '[]',
+  task_id       INTEGER REFERENCES tasks(id) ON DELETE SET NULL,
   created_by    INTEGER REFERENCES users(id) ON DELETE SET NULL,
   created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   updated_at    TEXT
@@ -103,6 +105,7 @@ CREATE TABLE IF NOT EXISTS media (
   mime        TEXT NOT NULL,
   size        INTEGER NOT NULL,
   stored_name TEXT NOT NULL UNIQUE,
+  category    TEXT NOT NULL DEFAULT '',
   uploaded_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
   created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
@@ -137,6 +140,11 @@ export function openDb(file) {
   if (!userCols.includes('lang')) db.exec("ALTER TABLE users ADD COLUMN lang TEXT NOT NULL DEFAULT 'sq'");
   const postCols = db.prepare('PRAGMA table_info(posts)').all().map((c) => c.name);
   if (!postCols.includes('media_ids')) db.exec("ALTER TABLE posts ADD COLUMN media_ids TEXT NOT NULL DEFAULT '[]'");
+  if (!postCols.includes('task_id')) db.exec('ALTER TABLE posts ADD COLUMN task_id INTEGER REFERENCES tasks(id) ON DELETE SET NULL');
+  const mediaCols = db.prepare('PRAGMA table_info(media)').all().map((c) => c.name);
+  if (!mediaCols.includes('category')) db.exec("ALTER TABLE media ADD COLUMN category TEXT NOT NULL DEFAULT ''");
+  const taskCols = db.prepare('PRAGMA table_info(tasks)').all().map((c) => c.name);
+  if (!taskCols.includes('media_ids')) db.exec("ALTER TABLE tasks ADD COLUMN media_ids TEXT NOT NULL DEFAULT '[]'");
   return db;
 }
 

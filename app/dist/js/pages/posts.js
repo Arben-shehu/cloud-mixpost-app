@@ -1,16 +1,17 @@
 // Posts for a project. Publishing is done by hand on each platform, so a post moves Draft → Scheduled → Published.
-import { $, $$, PLATFORMS, api, copyText, emptyState, fmtDate, fmtDateTime, formDialog, html, icon, setHtml, showDialog, t, toLocalInput, toast } from '../lib.js';
+import { $, PLATFORMS, api, copyText, emptyState, fmtDate, fmtDateTime, formDialog, html, icon, setHtml, t, toLocalInput, toast } from '../lib.js';
 import { locale } from '../i18n.js';
-import { ACCEPT, thumb, uploadFiles } from './media.js';
+import { mediaField } from './media.js';
 
 export const POST_STATUS = { draft: 'Draft', scheduled: 'Scheduled', published: 'Published' };
 export const isLate = (p) => p.status === 'scheduled' && p.scheduled_at && new Date(p.scheduled_at) < new Date();
 
 // Resolves with the saved post, { deleted: true }, or null when cancelled.
 export async function openPostDialog(ctx, post = null, defaults = {}) {
-  const [accounts, templates, media] = await Promise.all([api(`/projects/${ctx.pid}/accounts`), post ? [] : api(`/projects/${ctx.pid}/templates`), api(`/projects/${ctx.pid}/media`)]);
-  const fileById = (id) => media.find((m) => m.id === id);
-  let mediaIds = (post ? post.media_ids : defaults.media_ids || []).filter(fileById); // carousel order
+  const taskId = post ? post.task_id : defaults.task_id ?? null;
+  const [accounts, templates, media, tasks] = await Promise.all([api(`/projects/${ctx.pid}/accounts`), post ? [] : api(`/projects/${ctx.pid}/templates`), api(`/projects/${ctx.pid}/media`), taskId ? api(`/projects/${ctx.pid}/tasks`) : []]);
+  const task = tasks.find((x) => x.id === taskId);
+  const files = mediaField(ctx, media, post ? post.media_ids : defaults.media_ids || [], { label: t('Photos and videos'), doneLabel: t('Add to post') });
   const base = `/projects/${ctx.pid}/posts`;
   const values = post
     ? { ...post, scheduled_at: post.scheduled_at ? toLocalInput(new Date(post.scheduled_at)) : '' }
@@ -32,11 +33,8 @@ export async function openPostDialog(ctx, post = null, defaults = {}) {
     values,
     submit: post ? t('Save') : t('Save post'),
     extra: html`
-      <div class="field post-media-field">
-        <span class="f-label">${t('Photos and videos')} <span class="f-opt">${t('optional')}</span></span>
-        <div class="post-media" data-media aria-live="polite"></div>
-        <input type="file" accept="${ACCEPT.join(',')}" multiple hidden data-media-file>
-      </div>
+      ${task ? html`<details class="brand-tip task-tip"${task.notes ? '' : html` data-empty`}><summary>${t('For the task: {title}', { title: task.title })}</summary>${task.notes ? html`<p>${task.notes}</p>` : ''}</details>` : ''}
+      ${files.markup}
       ${guide.length ? html`<details class="brand-tip"><summary>${t('Brand voice for {name}', { name: ctx.project.name })}</summary><dl>${guide.map(([k, label]) => html`<dt>${t(label)}</dt><dd>${brand[k]}</dd>`)}</dl></details>` : ''}
       <div class="post-tools">
         <span class="char-count" aria-live="polite"></span>
@@ -51,48 +49,7 @@ export async function openPostDialog(ctx, post = null, defaults = {}) {
       body.addEventListener('input', update);
       update();
       $('[data-copy]', d).addEventListener('click', () => copyText(body.value));
-      const strip = $('[data-media]', d);
-      const drawMedia = () => setHtml(strip, html`
-        ${mediaIds.map(fileById).map((f, i) => html`
-          <div class="pm-item" title="${f.name}">${thumb(f)}<span class="pm-n">${i + 1}</span>
-            ${i ? html`<button class="pm-btn pm-left" type="button" data-move="${i}" aria-label="${t('Move {name} earlier', { name: f.name })}">${icon.chevLeft}</button>` : ''}
-            <button class="pm-btn pm-del" type="button" data-unpick="${f.id}" aria-label="${t('Remove {name} from the post', { name: f.name })}">${icon.close}</button>
-          </div>`)}
-        <button class="pm-add" type="button" data-library>${icon.media}<span>${t('From library')}</span></button>
-        <button class="pm-add" type="button" data-upload>${icon.upload}<span>${t('Upload')}</span></button>`);
-      drawMedia();
-      const fileIn = $('[data-media-file]', d);
-      fileIn.addEventListener('change', async () => {
-        await uploadFiles(ctx.pid, fileIn.files, (saved) => { media.unshift(saved); mediaIds.push(saved.id); drawMedia(); });
-        fileIn.value = '';
-      });
-      strip.addEventListener('click', (e) => {
-        const b = e.target.closest('button');
-        if (!b) return;
-        if (b.dataset.unpick) mediaIds = mediaIds.filter((id) => id !== Number(b.dataset.unpick));
-        if (b.dataset.move) { const i = Number(b.dataset.move); [mediaIds[i - 1], mediaIds[i]] = [mediaIds[i], mediaIds[i - 1]]; }
-        if (b.dataset.upload != null) fileIn.click();
-        if (b.dataset.library != null) {
-          if (!media.length) { toast(t('The media library is empty. Upload files first.')); return; }
-          const pick = showDialog(html`
-            <div class="modal-head"><h2>${t('Choose from the media library')}</h2><button class="icon-btn" type="button" data-close aria-label="${t('Close')}">${icon.close}</button></div>
-            <div class="modal-body"><div class="media-grid pick-grid">${media.map((f) => html`
-              <label class="media-tile pick-tile" title="${f.name}">${thumb(f)}<span class="media-cap">${f.name}</span>
-                <input type="checkbox" value="${f.id}"${mediaIds.includes(f.id) ? html` checked` : ''} aria-label="${f.name}"></label>`)}</div></div>
-            <div class="modal-foot"><span class="grow"></span>
-              <button class="btn btn-outline" type="button" data-close>${t('Cancel')}</button>
-              <button class="btn btn-primary" type="button" data-done>${t('Add to post')}</button></div>`, 'is-wide');
-          $('[data-done]', pick).addEventListener('click', () => {
-            const chosen = $$('input:checked', pick).map((i) => Number(i.value));
-            // Keep the order already set, then add new picks in library order.
-            mediaIds = [...mediaIds.filter((id) => chosen.includes(id)), ...chosen.filter((id) => !mediaIds.includes(id))];
-            pick.close();
-            drawMedia();
-          });
-          return;
-        }
-        drawMedia();
-      });
+      files.wire(d);
       form.elements._template?.addEventListener('change', (e) => {
         const tpl = templates.find((x) => String(x.id) === e.target.value);
         if (tpl) { body.value = tpl.body; update(); }
@@ -111,7 +68,8 @@ export async function openPostDialog(ctx, post = null, defaults = {}) {
         scheduled_at: v.scheduled_at ? new Date(v.scheduled_at).toISOString() : null,
         published_url: v.status === 'published' ? v.published_url : '',
         account_ids: v.account_ids.map(Number),
-        media_ids: mediaIds,
+        media_ids: files.ids(),
+        task_id: taskId,
       },
     }),
     onDelete: post ? () => api(`${base}/${post.id}`, { method: 'DELETE' }).then(() => ({ deleted: true })) : null,
