@@ -1,0 +1,68 @@
+# Daily on-server snapshot of the database, next to it on the PVC (/data/backups, newest 7 kept).
+# Quick restore without any other machine. It is on the same disk, so the off-server copy (ops/backup.sh, cron on the
+# dev machine, keeps 14, includes uploads/) stays the real backup.
+# Restore: kubectl -n square-marketing scale deploy/sm --replicas=0, copy /data/backups/daily-<date>.db over
+# /data/square-marketing.db and delete the -wal/-shm files (via a pod that mounts sm-data), scale back to 1.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: sm-backup
+  namespace: square-marketing
+spec:
+  schedule: "30 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        metadata:
+          labels: {app: sm-backup}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+          containers:
+            - name: backup
+              # Any app image works: it only needs node:sqlite. Bump it with the app so old images can be pruned.
+              image: localhost:5000/square-marketing/app:2.4.0
+              command:
+                - node
+                - -e
+                - |
+                  const { DatabaseSync } = require('node:sqlite');
+                  const fs = require('node:fs');
+                  const dir = '/data/backups';
+                  fs.mkdirSync(dir, { recursive: true });
+                  const file = `${dir}/daily-${new Date().toISOString().slice(0, 10)}.db`;
+                  fs.rmSync(file, { force: true });
+                  const db = new DatabaseSync('/data/square-marketing.db');
+                  db.exec('PRAGMA busy_timeout = 15000');
+                  db.exec(`VACUUM INTO '${file}'`);
+                  db.close();
+                  const copy = new DatabaseSync(file, { readOnly: true });
+                  const ic = copy.prepare('PRAGMA integrity_check').get().integrity_check;
+                  const users = copy.prepare('SELECT COUNT(*) AS n FROM users').get().n;
+                  copy.close();
+                  if (ic !== 'ok' || users < 1) { fs.rmSync(file, { force: true }); console.error('bad snapshot:', ic, users); process.exit(1); }
+                  const old = fs.readdirSync(dir).filter((f) => /^daily-\d{4}-\d{2}-\d{2}\.db$/.test(f)).sort().slice(0, -7);
+                  for (const f of old) fs.rmSync(`${dir}/${f}`);
+                  console.log('ok', file, fs.statSync(file).size, 'bytes,', users, 'users; removed', old.length);
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              resources:
+                requests: {cpu: 10m, memory: 32Mi}
+                limits: {cpu: 200m, memory: 128Mi}
+              volumeMounts:
+                - {name: data, mountPath: /data}
+          volumes:
+            - name: data
+              persistentVolumeClaim: {claimName: sm-data}
