@@ -274,6 +274,7 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     ORDER BY t.due_date IS NULL, t.due_date, t.id LIMIT 50`).all(c.user.id, c.user.role));
 
   // ---------- project items: tasks, posts, accounts, templates, metrics ----------
+  const mediaIdsOf = (pid) => new Set(db.prepare('SELECT id FROM media WHERE project_id = ?').all(pid).map((r) => r.id));
   const accountIdsOf = (pid) => new Set(db.prepare('SELECT id FROM accounts WHERE project_id = ?').all(pid).map((r) => r.id));
   const ENTITIES = {
     tasks: {
@@ -305,15 +306,20 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
         const ids = Array.isArray(s.account_ids) ? [...new Set(s.account_ids.map(Number))] : [];
         const own = accountIdsOf(pid);
         if (ids.some((id) => !own.has(id))) throw bad('One of the chosen accounts is not part of this project.');
+        // Kept in the order given: the order of the photos in a carousel.
+        const media = Array.isArray(s.media_ids) ? [...new Set(s.media_ids.map(Number))] : [];
+        const files = mediaIdsOf(pid);
+        if (media.some((id) => !files.has(id))) throw bad('One of the chosen files is not in this project\'s media library.');
         return {
           body: V.str(s.body, 'Post text', { required: true, max: 10000 }),
           status,
           scheduled_at: scheduled,
           published_url: V.url(s.published_url, 'Link to the live post'),
           account_ids: JSON.stringify(ids),
+          media_ids: JSON.stringify(media),
         };
       },
-      out: (r) => ({ ...r, account_ids: JSON.parse(r.account_ids || '[]') }),
+      out: (r) => ({ ...r, account_ids: JSON.parse(r.account_ids || '[]'), media_ids: JSON.parse(r.media_ids || '[]') }),
     },
     accounts: {
       order: 'platform, name COLLATE NOCASE',
@@ -449,7 +455,13 @@ export function registerApi(route, { db, sessions, apiKeys, throttle, uploadsDir
     const p = getProject(c.params.pid, c.user);
     const m = db.prepare('SELECT * FROM media WHERE id = ? AND project_id = ?').get(Number(c.params.id) || 0, p.id);
     if (!m) throw notFound('File');
-    db.prepare('DELETE FROM media WHERE id = ?').run(m.id);
+    tx(db, () => {
+      db.prepare('DELETE FROM media WHERE id = ?').run(m.id);
+      // Take the file out of the posts that used it, so those posts stay valid.
+      const used = db.prepare('SELECT p.id, p.media_ids FROM posts p WHERE p.project_id = ? AND EXISTS (SELECT 1 FROM json_each(p.media_ids) WHERE value = ?)').all(p.id, m.id);
+      const set = db.prepare('UPDATE posts SET media_ids = ? WHERE id = ?');
+      for (const u of used) set.run(JSON.stringify(JSON.parse(u.media_ids).filter((id) => id !== m.id)), u.id);
+    });
     await unlink(join(uploadsDir, m.stored_name)).catch(() => {});
     return { ok: true };
   });

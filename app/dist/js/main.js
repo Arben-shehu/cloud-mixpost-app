@@ -184,7 +184,7 @@ function wireShell() {
       const { openPostDialog } = await import('./pages/posts.js');
       if (await openPostDialog(ctx)) {
         toast(t('Post saved.'));
-        if (['posts', 'calendar', 'overview'].includes(ctx.page)) renderPage();
+        if (['posts', 'calendar', 'overview', 'media'].includes(ctx.page)) renderPage();
       }
     }
   });

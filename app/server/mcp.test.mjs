@@ -72,12 +72,18 @@ test('/mcp: keys, tools, permissions', async (t) => {
   assert.ok((await ok(mKey, 'my_tasks', {})).some((x) => x.id === task.id));
   const up = await fetch(`${BASE}/api/projects/${p.id}/media`, { method: 'POST', headers: { cookie, 'content-type': 'image/png', 'x-requested-with': 'fetch', 'x-file-name': 'a.png' }, body: new Uint8Array([1, 2, 3]) });
   const file = await up.json();
+  const carousel = await ok(key, 'create_post', { project_id: p.id, body: 'Carousel', media_ids: [file.id] });
+  assert.deepEqual(carousel.media_ids, [file.id]);
+  assert.match(await err(key, 'create_post', { project_id: p.id, body: 'x', media_ids: [9999] }), /media library/);
   assert.equal((await fetch(BASE + file.url, { headers: { cookie: mCookie } })).status, 200);
   await ok(key, 'remove_project_member', { project_id: p.id, user_id: mUser.id });
   assert.equal((await fetch(BASE + file.url, { headers: { cookie: mCookie } })).status, 404);
   assert.match(await err(mKey, 'list_tasks', { project_id: p.id }), /Project not found/);
   assert.ok(!(await ok(mKey, 'my_tasks', {})).some((x) => x.id === task.id));
   assert.equal((await ok(key, 'update_task', { project_id: p.id, task_id: task.id, title: 'T2' })).title, 'T2');
+  // deleting a file takes it out of its posts, which stay editable
+  await ok(key, 'delete_media', { project_id: p.id, media_id: file.id });
+  assert.deepEqual((await ok(key, 'update_post', { project_id: p.id, post_id: carousel.id, body: 'Carousel 2' })).media_ids, []);
 
   // validation, roles, and IDs can't smuggle in another path
   assert.ok((await call(key, 'create_account', { project_id: p.id, platform: 'myspace', name: 'x', url: 'https://x.y' })).isError);

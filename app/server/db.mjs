@@ -64,6 +64,7 @@ CREATE TABLE IF NOT EXISTS posts (
   scheduled_at  TEXT,
   published_url TEXT NOT NULL DEFAULT '',
   account_ids   TEXT NOT NULL DEFAULT '[]',
+  media_ids     TEXT NOT NULL DEFAULT '[]',
   created_by    INTEGER REFERENCES users(id) ON DELETE SET NULL,
   created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   updated_at    TEXT
@@ -134,6 +135,8 @@ export function openDb(file) {
   // Later additions to existing databases.
   const userCols = db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
   if (!userCols.includes('lang')) db.exec("ALTER TABLE users ADD COLUMN lang TEXT NOT NULL DEFAULT 'sq'");
+  const postCols = db.prepare('PRAGMA table_info(posts)').all().map((c) => c.name);
+  if (!postCols.includes('media_ids')) db.exec("ALTER TABLE posts ADD COLUMN media_ids TEXT NOT NULL DEFAULT '[]'");
   return db;
 }
 

@@ -23,6 +23,7 @@ export async function render(main, ctx) {
         <button class="btn btn-outline btn-sm" type="button" data-cal="today">${t('Today')}</button>
         <button class="icon-btn sm" type="button" data-cal="prev" aria-label="${t('Previous')}">${icon.chevLeft}</button>
         <button class="icon-btn sm" type="button" data-cal="next" aria-label="${t('Next')}">${icon.chevRight}</button>
+        <input class="date-jump" type="date" data-jump aria-label="${t('Go to date')}" title="${t('Go to date')}">
         <h3 class="cal-range" id="cal-range" aria-live="polite"></h3>
       </div>
       <div class="cal-right">
@@ -40,12 +41,13 @@ export async function render(main, ctx) {
   const matches = (text) => !query || text.toLowerCase().includes(query);
   const datedPosts = () => (show.posts ? posts.filter((p) => p.scheduled_at && matches(p.body)) : []);
   const datedTasks = () => (show.tasks ? tasks.filter((x) => x.due_date && matches(x.title)) : []);
-  const postChip = (p) => html`<button class="cal-item post s-${p.status}${isLate(p) ? ' is-late' : ''}" type="button" data-post="${p.id}" title="${t(POST_STATUS[p.status])}${isLate(p) ? ` (${t('time passed')})` : ''}: ${p.body}"><b>${fmtTime(p.scheduled_at)}</b> ${p.body}</button>`;
+  const postChip = (p) => html`<button class="cal-item post s-${p.status}${isLate(p) ? ' is-late' : ''}" type="button" data-post="${p.id}" title="${t(POST_STATUS[p.status])}${isLate(p) ? ` (${t('time passed')})` : ''}: ${p.body}">${p.scheduled_at ? html`<b>${fmtTime(p.scheduled_at)}</b> ` : ''}${p.media_ids.length ? html`<span class="cal-media" aria-label="${t('{n} photos or videos', { n: p.media_ids.length })}">${icon.media}${p.media_ids.length}</span> ` : ''}${p.body}</button>`;
   const taskChip = (x) => html`<button class="cal-item task${x.status === 'done' ? ' is-done' : ''}" type="button" data-task="${x.id}" title="${t('Task due')}: ${x.title}">${icon.check}${x.title}</button>`;
 
   const draw = () => {
     const now = new Date();
     main.querySelectorAll('[data-view]').forEach((b) => { b.classList.toggle('is-active', b.dataset.view === view); b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
+    if (query) return drawResults();
     const ps = datedPosts();
     const ts = datedTasks();
     const postsOn = (day) => ps.filter((p) => sameDay(new Date(p.scheduled_at), day)).sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
@@ -90,6 +92,20 @@ export async function render(main, ctx) {
       <div class="cal-head${sameDay(day, now) ? ' is-today' : ''}"><b>${weekdayShort(day)}</b><span>${day.getDate()}</span></div>`)}${rows}</div>`);
   };
 
+  // While searching: every match on any date (newest first, undated last), not only the visible week or month.
+  const drawResults = () => {
+    const hits = [
+      ...(show.posts ? posts.filter((p) => matches(p.body)).map((p) => ({ when: p.scheduled_at ? new Date(p.scheduled_at) : null, chip: postChip(p) })) : []),
+      ...(show.tasks ? tasks.filter((x) => matches(`${x.title}\n${x.notes}`)).map((x) => ({ when: x.due_date ? parseYmd(x.due_date) : null, chip: taskChip(x) })) : []),
+    ].sort((a, b) => (b.when ?? 0) - (a.when ?? 0));
+    $('#cal-range', main).textContent = hits.length === 1 ? t('1 result') : t('{n} results', { n: hits.length });
+    setHtml(cal, hits.length ? html`<ul class="cal-results">${hits.map((h) => html`
+      <li><span class="cr-date">${h.when ? fmtLongDate(h.when) : t('No date')}</span>${h.chip}
+        ${h.when ? html`<button class="link-btn cr-go" type="button" data-goto="${ymd(h.when)}">${t('Show in calendar')}</button>` : ''}</li>`)}</ul>`
+      : html`<p class="muted cal-noresults">${t('Nothing matches your search.')}</p>`);
+    cal.scrollTop = 0;
+  };
+
   const scrollToNow = () => {
     const row = $(`.cal-time[data-hour="${Math.max(0, new Date().getHours() - 2)}"]`, cal);
     if (row) cal.scrollTop = row.offsetTop - 70;
@@ -98,6 +114,7 @@ export async function render(main, ctx) {
   main.onclick = async (e) => {
     const b = e.target.closest('[data-cal],[data-view],[data-goto]');
     if (b) {
+      query = ''; $('[data-q]', main).value = ''; // moving around the calendar ends a search
       if (b.dataset.goto) { anchor = parseYmd(b.dataset.goto); view = 'day'; }
       if (b.dataset.view) { view = b.dataset.view; localStorage.setItem('sm.calView', view); }
       if (b.dataset.cal === 'today') anchor = startOfDay(new Date());
@@ -133,13 +150,23 @@ export async function render(main, ctx) {
     const cell = e.target.closest('[data-slot],[data-day]');
     if (!cell) return;
     const when = cell.dataset.slot ? new Date(cell.dataset.slot) : parseYmd(cell.dataset.day);
+    // An earlier day in the month: open it, to see what happened that day.
+    if (cell.dataset.day && when < startOfDay(new Date())) { anchor = when; view = 'day'; draw(); scrollToNow(); return; }
     if (cell.dataset.day) when.setHours(10);
-    if (when < new Date() && !(cell.dataset.day && sameDay(when, new Date()))) { toast(t('That time has passed. Pick a later slot.')); return; }
-    if (when < new Date()) when.setTime(Date.now() + 3_600_000 - (Date.now() % 3_600_000)); // later today: the next full hour
-    const res = await openPostDialog(ctx, null, { when });
+    // An hour that is over: record a post that already went out.
+    const done = cell.dataset.slot && when.getTime() + 3_600_000 <= Date.now();
+    if (!done && when < new Date()) when.setTime(Date.now() + 3_600_000 - (Date.now() % 3_600_000)); // later today: the next full hour
+    const res = await openPostDialog(ctx, null, { when, ...(done ? { status: 'published' } : {}) });
     if (res) { posts.push(res); toast(t('Post saved.')); draw(); }
   };
   main.onchange = (e) => {
+    if (e.target.matches('[data-jump]')) {
+      if (!e.target.value) return;
+      anchor = parseYmd(e.target.value);
+      query = ''; $('[data-q]', main).value = '';
+      if (view === 'month') { draw(); cal.scrollTop = 0; } else { draw(); scrollToNow(); }
+      return;
+    }
     const s = e.target.closest('[data-show]');
     if (!s) return;
     show[s.dataset.show] = s.checked;

@@ -20,6 +20,7 @@ const FIELDS = {
     scheduled_at: { type: ['string', 'null'], description: 'ISO date-time with zone, e.g. 2026-12-15T10:00:00+01:00' },
     published_url: str('Link to the live post (set when published)'),
     account_ids: { type: 'array', items: { type: 'integer' }, description: "IDs from this project's accounts" },
+    media_ids: { type: 'array', items: { type: 'integer' }, description: 'Photos/videos of this post, in carousel order (IDs from list_media)' },
   },
   accounts: {
     platform: { type: 'string', enum: ['facebook', 'instagram', 'linkedin', 'tiktok', 'x', 'youtube', 'threads', 'pinterest', 'website', 'other'] },

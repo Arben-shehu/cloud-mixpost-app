@@ -469,3 +469,54 @@ body.auth{min-height:100%;display:grid;place-items:center;padding:24px;backgroun
   .bar-row{grid-template-columns:80px minmax(0,1fr)}
   .auth-card{padding:24px 20px}
 }
+
+/* calendar: jump to a date, search results */
+.date-jump{height:30px;padding:0 6px;border:1px solid var(--line-2);background:#fff;font-size:13px;color:var(--ink)}
+.cal-media{display:inline-flex;align-items:center;gap:2px;font-weight:600}
+.cal-media .ic,.pb-media .ic{width:12px;height:12px}
+.pb-media{display:inline-flex;gap:3px}
+.cal-results{list-style:none;margin:0;padding:12px 24px 32px;max-width:860px}
+.cal-results li{display:grid;grid-template-columns:220px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cr-date{font-size:13px;color:var(--muted)}
+.cr-go{font-size:13px;white-space:nowrap}
+.cal-noresults{padding:24px}
+
+/* media: pick files for a post, grouped by post */
+.media-item{position:relative}
+.media-item.is-picked .media-tile{outline:3px solid var(--ink);outline-offset:-3px}
+.media-pick{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;background:rgba(255,255,255,.92);cursor:pointer}
+.media-pick input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+.pick-bar{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;gap:10px;margin-top:18px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:10px 14px;background:var(--ink);color:#fff}
+.pick-bar .btn{background:#fff;color:var(--ink);border-color:#fff}
+.media-group{margin-top:22px}
+.media-group .media-grid{margin-top:10px}
+.mg-head{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
+.mg-head:hover .mg-title{text-decoration:underline}
+.mg-title{flex:1;min-width:0;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mg-head .muted{font-size:13px;white-space:nowrap}
+.pick-grid{margin-top:4px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.pick-tile{cursor:pointer}
+.pick-tile input{position:absolute;top:6px;right:6px;width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.pick-tile:has(input:checked){outline:3px solid var(--ink);outline-offset:-3px}
+
+/* post dialog: the post's photos, in order */
+.post-media-field{margin-top:14px}
+.post-media{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pm-item,.pm-add{position:relative;width:84px;height:84px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.pm-item img,.pm-item video{width:100%;height:100%;object-fit:cover;display:block}
+.pm-n{position:absolute;left:4px;bottom:4px;min-width:18px;padding:0 4px;font-size:11px;font-weight:600;text-align:center;background:var(--ink);color:#fff}
+.pm-btn{position:absolute;top:4px;display:grid;place-items:center;width:22px;height:22px;background:rgba(255,255,255,.92);color:var(--ink)}
+.pm-btn .ic{width:14px;height:14px}
+.pm-del{right:4px}
+.pm-left{left:4px}
+.pm-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-style:dashed;border-color:var(--line-2);font-size:12px;color:var(--ink-2)}
+.pm-add:hover{border-color:var(--ink);color:var(--ink)}
+.pm-add .ic{width:20px;height:20px}
+@media (max-width:640px){
+  .cal-results{padding:10px 14px 24px}
+  .cal-results li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"date go" "chip chip"}
+  .cr-date{grid-area:date}
+  .cal-results .cal-item{grid-area:chip}
+  .cr-go{grid-area:go}
+  .mg-head{flex-wrap:wrap}
+}
