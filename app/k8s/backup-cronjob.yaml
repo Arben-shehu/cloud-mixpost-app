@@ -31,7 +31,7 @@ spec:
           containers:
             - name: backup
               # Any app image works: it only needs node:sqlite. Bump it with the app so old images can be pruned.
-              image: localhost:5000/square-marketing/app:2.4.0
+              image: localhost:5000/square-marketing/app:2.5.0
               command:
                 - node
                 - -e
