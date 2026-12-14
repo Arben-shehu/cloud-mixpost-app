@@ -55,4 +55,4 @@ from each network (Meta, LinkedIn, TikTok…). Until those exist:
 
 - `server/`: the HTTP server and JSON API (`server.mjs`), database schema (`db.mjs`), login and sessions (`auth.mjs`)
 - `src/`: the pages (`app.html`, `login.html`), styles (`app.css`), scripts (`js/`) and Square brand files (`brand/`)
-- `build.mjs`: copies `src/` and the Inter font into `dist/`, which the server serves
+- `build.mjs`: copies `src/` and the Outfit font into `dist/`, which the server serves
